@@ -1,5 +1,4 @@
 // 방문 집계(쿠키 없음, 개인정보 저장 없음): 페이지 보기·첫 방문·바깥 링크 누름을 날짜별 합계로만 보낸다.
-// 받는 곳: jisoar-ops 저장소 visits/ (Cloudflare Worker + D1 jisoar-visits). 같은 파일이 studio.jisoar.com 에도 있다.
 // 내 방문 빼기: 주소 끝에 ?nocount 를 붙여 한 번 열면 그 브라우저는 더 세지 않는다(?count 로 되돌림).
 // 인앱 브라우저가 리퍼러를 지우는 곳(스레드 등)은 링크에 ?from=threads 처럼 붙이면 그 이름으로 센다.
 (function () {

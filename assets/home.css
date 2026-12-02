@@ -1,5 +1,5 @@
 /* JISOAR 홈 2026-10-21: 스크롤에 묶지 않고 저절로 재생되는 모션. 토스식 한 화면 한 메시지 + 플렉스식 제품 화면 주인공.
-   움직임은 실제 캡처(assets/work/live, scripts/capture 로 다시 찍음) 위에서만. jisoar.css 위에 얹는다. */
+   움직임은 실제 화면 캡처(assets/work/live) 위에서만. jisoar.css 위에 얹는다. */
 
 /* 큰 펼침 메뉴(마우스를 올리면 열림, JS 없으면 그냥 링크) */
 .bar .wrap{position:relative}
