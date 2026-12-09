@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>모서리커피 (샘플) | ○○동 작은 로스터리 카페</title>
+<meta name="description" content="골목 모서리에서 원두를 직접 볶는 작은 카페. JISOAR가 만든 가게 소개 페이지 샘플입니다.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="모서리커피 (샘플)">
+<meta property="og:description" content="골목 모서리에서 원두를 직접 볶습니다.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=1200&h=630&q=70&fit=crop">
+<meta name="theme-color" content="#e8e2d9">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root { --bg: #e8e2d9; --ink: #3a332c; --sub: #7b7166; --line: #c8bdaf;
+    --sans: 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-weight: 400; font-size: 16px; line-height: 1.75; word-break: keep-all; overflow-wrap: break-word; }
+  a { color: inherit; }
+  img { display: block; width: 100%; height: auto; background: #d8d0c4; }
+  .col { max-width: 680px; margin-left: auto; margin-right: auto; padding-left: 28px; padding-right: 28px; }
+  .center { text-align: center; }
+
+  .hero { padding-top: 56px; text-align: center; }
+  .eyebrow { margin: 0; font-size: 13px; letter-spacing: .18em; color: var(--sub); }
+  .hero h1 { margin: 18px 0 0; font-size: 68px; font-weight: 300; line-height: 1.08; letter-spacing: -.03em; }
+  .hero figure { margin: 40px auto 0; max-width: 420px; }
+  .hero figure img { aspect-ratio: 5 / 4; object-fit: cover; }
+  .hero .lead { margin: 32px 0 0; font-size: 18px; font-weight: 400; line-height: 1.8; }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 420px; margin: 28px auto 0; }
+  .btn { display: flex; align-items: center; justify-content: center; min-height: 52px; border: 1px solid var(--ink); font-size: 15px; font-weight: 500; letter-spacing: .02em; text-decoration: none; }
+  .btn.solid { background: var(--ink); color: var(--bg); }
+
+  section { padding-top: 104px; }
+  h2 { margin: 0 0 36px; text-align: center; font-size: 13px; font-weight: 500; letter-spacing: .24em; color: var(--sub); }
+  h3 { margin: 0 0 6px; font-size: 22px; font-weight: 500; letter-spacing: -.02em; }
+
+  /* 메뉴 */
+  .menu-group + .menu-group { margin-top: 44px; }
+  .menu { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .menu li { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+  .menu .n { font-size: 17px; font-weight: 500; }
+  .menu .p { font-size: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .menu .d { grid-column: 1 / -1; font-size: 14px; color: var(--sub); line-height: 1.6; }
+  .note { margin: 18px 0 0; font-size: 14px; color: var(--sub); text-align: center; }
+
+  /* 소개 */
+  .about p { margin: 0 0 18px; font-size: 19px; font-weight: 300; line-height: 2; text-align: center; }
+
+  /* 사진 */
+  .photos { max-width: 1080px; margin: 0 auto; padding: 0 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .photos figure { margin: 0; }
+  .photos .w { grid-column: 1 / -1; }
+  .photos img { aspect-ratio: 3 / 4; object-fit: cover; }
+  .photos .w img { aspect-ratio: 16 / 10; }
+
+  /* 안내 */
+  .info { margin: 0; text-align: center; }
+  .info div { padding: 18px 0; border-top: 1px solid var(--line); }
+  .info div:last-child { border-bottom: 1px solid var(--line); }
+  .info dt { font-size: 13px; letter-spacing: .16em; color: var(--sub); }
+  .info dd { margin: 4px 0 0; font-size: 20px; font-weight: 400; }
+  .info dd span { display: block; font-size: 14px; color: var(--sub); }
+  .addr { margin: 0; font-size: 22px; font-weight: 400; text-align: center; line-height: 1.6; }
+  .way { margin: 8px 0 24px; font-size: 15px; color: var(--sub); text-align: center; }
+  .map-btn { max-width: 420px; margin: 0 auto; }
+
+  /* 연락 */
+  .contact { list-style: none; margin: 0 auto; padding: 0; max-width: 420px; }
+  .contact li + li { border-top: 1px solid var(--line); }
+  .contact a { display: block; padding: 16px 0; text-align: center; text-decoration: none; font-size: 17px; }
+  .contact small { display: block; font-size: 13px; color: var(--sub); }
+
+  footer { margin-top: 110px; padding: 24px 28px 36px; text-align: center; font-size: 12.5px; color: var(--sub); border-top: 1px solid var(--line); }
+  footer p { margin: 0; }
+
+  @media (min-width: 900px) {
+    body { font-size: 17px; }
+    .hero { padding-top: 80px; display: flex; flex-direction: column; align-items: center; }
+    .hero h1 { font-size: 116px; letter-spacing: -.04em; }
+    .hero .lead { margin-top: 28px; }
+    .actions { width: 100%; }
+    .hero figure { order: 1; width: 100%; max-width: 560px; margin-top: 64px; }
+    .hero figure img { aspect-ratio: 4 / 5; }
+    section { padding-top: 160px; }
+    .menu-sec { max-width: 1000px; }
+    .menus { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; }
+    .menu-group + .menu-group { margin-top: 0; }
+    .about p { font-size: 22px; }
+    .photos { grid-template-columns: 2fr 1fr 1fr; gap: 16px; }
+    .photos .w { grid-column: auto; }
+    .photos img, .photos .w img { aspect-ratio: auto; height: 460px; }
+    .photos .w.end { grid-column: 1 / -1; }
+    .photos .w.end img { height: 520px; }
+    .two { max-width: 1000px; display: grid; grid-template-columns: 1fr 1fr; gap: 72px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="col hero">
+  <p class="eyebrow">○○동 골목 로스터리</p>
+  <h1>모서리<br>커피</h1>
+  <figure>
+    <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=900&q=70&auto=format&fit=crop"
+         srcset="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=600&q=70&auto=format&fit=crop 600w, https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=1000&q=70&auto=format&fit=crop 1000w"
+         sizes="(min-width: 900px) 480px, 90vw" width="900" height="1350" fetchpriority="high"
+         alt="나무 탁자 위 아이스 라테 한 잔과 드립 주전자">
+  </figure>
+  <p class="lead">골목 모서리에서 원두를 직접 볶습니다.<br>천천히 마시고 가세요.</p>
+  <div class="actions">
+    <a class="btn solid" href="tel:010-0000-0000">전화 걸기</a>
+    <a class="btn" href="https://map.naver.com/p/search/%E2%97%8B%E2%97%8B%EB%8F%99%20%E2%97%8B%E2%97%8B%EA%B8%B8%207" target="_blank" rel="noopener">길찾기</a>
+  </div>
+</header>
+
+<main>
+  <section class="col menu-sec" id="menu">
+    <h2>MENU</h2>
+    <div class="menus">
+    <div class="menu-group">
+      <h3>커피</h3>
+      <ul class="menu">
+        <li><span class="n">아메리카노</span><span class="p">4,000원</span><span class="d">이번 주 블렌드. 산미 적고 고소한 쪽입니다.</span></li>
+        <li><span class="n">카페라테</span><span class="p">4,800원</span><span class="d">우유는 귀리 우유로 바꿀 수 있습니다(+500원).</span></li>
+        <li><span class="n">핸드드립</span><span class="p">6,000원</span><span class="d">그날 볶은 싱글 원두 두 가지 중에 고르세요.</span></li>
+        <li><span class="n">아인슈페너</span><span class="p">5,500원</span><span class="d">크림을 직접 올립니다. 조금 달아요.</span></li>
+      </ul>
+    </div>
+    <div class="menu-group">
+      <h3>빵과 차</h3>
+      <ul class="menu">
+        <li><span class="n">버터 크루아상</span><span class="p">3,800원</span><span class="d">아침에 한 판만 굽습니다. 오후엔 없을 때가 많아요.</span></li>
+        <li><span class="n">통밀 깜파뉴 반 덩이</span><span class="p">4,500원</span><span class="d">포장해 가시는 분이 많습니다.</span></li>
+        <li><span class="n">유자차</span><span class="p">5,000원</span><span class="d">겨울에만 담급니다.</span></li>
+        <li><span class="n">원두 200g</span><span class="p">15,000원</span><span class="d">원하시는 대로 갈아 드립니다.</span></li>
+      </ul>
+    </div>
+    </div>
+    <p class="note">텀블러를 가져오시면 300원 빼 드립니다.</p>
+  </section>
+
+  <section class="col about" id="about">
+    <h2>ABOUT</h2>
+    <p>작은 로스터기 한 대로 일주일에 두 번 원두를 볶습니다. 볶는 날엔 골목까지 냄새가 납니다.</p>
+    <p>자리는 여덟 개뿐이지만 오래 앉아 계셔도 괜찮습니다. 노트북 하셔도 됩니다.</p>
+  </section>
+
+  <section id="photos">
+    <h2>PHOTO</h2>
+    <div class="photos">
+      <figure class="w"><img loading="lazy" src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=1200&q=70&auto=format&fit=crop" width="1200" height="675" alt="흰 벽돌 벽 앞 커피 바와 에스프레소 기계"></figure>
+      <figure><img loading="lazy" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=700&q=70&auto=format&fit=crop" width="700" height="1050" alt="나무 탁자 위 라테 두 잔"></figure>
+      <figure><img loading="lazy" src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=700&q=70&auto=format&fit=crop" width="700" height="467" alt="막 구운 크루아상 두 개"></figure>
+      <figure class="w end"><img loading="lazy" src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=1200&q=70&auto=format&fit=crop" width="1200" height="800" alt="나무 판 위의 원두와 에스프레소 바스켓, 라테"></figure>
+    </div>
+  </section>
+
+  <div class="col two">
+    <section id="hours">
+      <h2>HOURS</h2>
+      <dl class="info">
+        <div><dt>영업</dt><dd>08:00 - 18:00<span>주문 마감 17:30</span></dd></div>
+        <div><dt>휴무</dt><dd>매주 월요일</dd></div>
+        <div><dt>주차</dt><dd>주차 공간이 없습니다<span>골목이 좁아 ○○공영주차장(도보 3분)을 이용해 주세요</span></dd></div>
+      </dl>
+    </section>
+    <section id="map">
+      <h2>MAP</h2>
+      <p class="addr">○○구 ○○동 ○○길 7</p>
+      <p class="way">○○시장 뒷길, 세탁소 맞은편 모서리 건물 1층</p>
+      <a class="btn map-btn" href="https://map.naver.com/p/search/%E2%97%8B%E2%97%8B%EB%8F%99%20%E2%97%8B%E2%97%8B%EA%B8%B8%207" target="_blank" rel="noopener">네이버 지도에서 보기</a>
+    </section>
+  </div>
+
+  <section class="col" id="contact">
+    <h2>CONTACT</h2>
+    <ul class="contact">
+      <li><a href="tel:010-0000-0000">전화 010-0000-0000<small>원두 주문·단체 주문</small></a></li>
+      <li><a href="sms:010-0000-0000">문자 보내기<small>볶는 날엔 전화를 못 받을 수 있어요</small></a></li>
+      <li><a href="#">네이버 예약<small>원두 픽업 예약</small></a></li>
+      <li><a href="#">인스타그램<small>볶는 날과 빵 나오는 시간</small></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>샘플 페이지입니다(가상 가게) · 사진 Unsplash · 제작 JISOAR <a href="https://jisoar.com">https://jisoar.com</a></p>
+</footer>
+
+</body>
+</html>
