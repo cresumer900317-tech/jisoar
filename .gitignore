@@ -4,3 +4,4 @@ logo-concepts.html
 assets/*.png
 srv.pid
 .wrangler/
+__pycache__/
