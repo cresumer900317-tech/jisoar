@@ -6,6 +6,8 @@
 
 /* 첫 화면 */
 .f-hero{padding:72px 0 88px;text-align:center}
+.f-name{margin:0 0 18px;font-size:16px;font-weight:600;color:var(--accent);letter-spacing:.02em}
+.f-name b{font-weight:800}
 .f-hero h1{font-size:clamp(36px,4.8vw,68px);line-height:1.15;font-weight:800;letter-spacing:-.045em}
 .f-sub{margin-top:22px;font-size:clamp(16px,1.5vw,20px);color:#33445a}
 .f-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 32px;margin-top:32px}
