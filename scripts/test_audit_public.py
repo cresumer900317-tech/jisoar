@@ -23,6 +23,10 @@ class PublicAuditTests(unittest.TestCase):
             path.write_text(f'<meta http-equiv="refresh" content="0; url={url}">'
                             f'<meta name="robots" content="noindex">'
                             f'<link rel="canonical" href="{url}"><a href="{url}">Go</a>', encoding='utf-8')
+        factory = self.root / 'factory' / 'index.html'
+        factory.parent.mkdir(parents=True, exist_ok=True)
+        factory.write_text('<h1>Factory</h1>', encoding='utf-8')
+        self.append('<div id="software"></div>')
         for name in ['still.jpg', 'still-800.jpg', 'media/film-720.mp4',
                      'media/film-1280.mp4', 'media/film-1920.mp4']:
             path = self.root / 'assets' / name
