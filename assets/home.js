@@ -34,7 +34,7 @@
     if (connection?.saveData) return false;
     if (v.getAttribute('src')) return true;
     const big = v.hasAttribute('data-big') && px > 1600;
-    v.src = v.dataset.src + (px <= 800 ? '-720' : big ? '-1920' : '-1280') + '.mp4?v=2';
+    v.src = v.dataset.src + (px <= 800 ? '-720' : big ? '-1920' : '-1280') + '.mp4?v=20261211c';
     v.playbackRate = v.defaultPlaybackRate = Number(v.dataset.rate) || 0.75; // 시연 화면처럼 실제 속도가 필요한 영상은 data-rate="1"
     return true;
   };

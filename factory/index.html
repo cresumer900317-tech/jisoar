@@ -15,7 +15,7 @@
 <meta property="og:url" content="https://jisoar.com/factory/">
 <meta property="og:title" content="공장 설비 모니터링 | JISOAR">
 <meta property="og:description" content="공장 설비가 멈추면 휴대폰이 먼저 압니다. PLC 값만 읽고 설비는 건드리지 않습니다.">
-<meta property="og:image" content="https://jisoar.com/assets/factory/twin-poster.jpg?v=20261211b">
+<meta property="og:image" content="https://jisoar.com/assets/factory/twin-poster.jpg?v=20261211c">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="900">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5.2.8/latin-600.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5.2.8/latin-700.css">
 <link rel="stylesheet" href="/assets/jisoar.css?v=20261024content1">
-<link rel="stylesheet" href="/assets/factory.css?v=20261211b">
+<link rel="stylesheet" href="/assets/factory.css?v=20261211c">
 </head>
 <body class="factory">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -38,9 +38,9 @@
 <figure class="f-screen" id="demo">
 <div class="f-win">
 <div class="f-win-bar"><span>시연 화면 · 가상 데이터</span><button type="button" class="f-play" id="f-play" aria-pressed="false" hidden>멈춤</button></div>
-<video id="f-video" muted loop playsinline controls preload="none" poster="/assets/factory/twin-poster.jpg?v=20261211b" width="1600" height="900" aria-label="시연 화면: 정상 가동 중 본선 2구간에 박스 걸림 알람이 뜨고, 오른쪽에 알림 문구, 그 순간의 CCTV 화면이 차례로 나온 뒤 알람 기록에 남는 10초 영상">
-<source src="/assets/factory/twin-1600.webm?v=20261211b" type="video/webm">
-<source src="/assets/factory/twin-1600.mp4?v=20261211b" type="video/mp4">
+<video id="f-video" muted loop playsinline controls preload="none" poster="/assets/factory/twin-poster.jpg?v=20261211c" width="1600" height="900" aria-label="시연 화면: 정상 가동 중 본선 2구간에 박스 걸림 알람이 뜨고, 오른쪽에 알림 문구, 그 순간의 CCTV 화면이 차례로 나온 뒤 알람 기록에 남는 10초 영상">
+<source src="/assets/factory/twin-1600.webm?v=20261211c" type="video/webm">
+<source src="/assets/factory/twin-1600.mp4?v=20261211c" type="video/mp4">
 </video>
 </div>
 <figcaption>시연 화면 · 가상 데이터 · 실제 운영 화면은 2D가 기본이고 3D는 시연·옵션입니다</figcaption>
@@ -56,13 +56,13 @@
 <p class="f-lead">그다음 일어나는 일.</p>
 <ol class="f-steps">
 <li><time class="alarm">13:22:00</time><h3>컨베이어 박스 걸림 감지</h3>
-<div class="f-pic"><img src="/assets/factory/step-jam.webp?v=20261211b" width="800" height="500" alt="시연 화면: 빨갛게 표시된 컨베이어 구간 위에 박스가 멈춰 있는 장면" loading="lazy" decoding="async"><span class="f-tagline"><i></i>본선 2구간 · 박스 걸림</span></div></li>
+<div class="f-pic"><img src="/assets/factory/step-jam.webp?v=20261211c" width="800" height="500" alt="시연 화면: 빨갛게 표시된 컨베이어 구간 위에 박스가 멈춰 있는 장면" loading="lazy" decoding="async"><span class="f-tagline"><i></i>본선 2구간 · 박스 걸림</span></div></li>
 <li><time>13:22:03</time><h3>공장장 휴대폰에 알림</h3>
 <div class="f-pic f-phone" role="img" aria-label="휴대폰 알림 예시: [알람 발생] 본선 2구간 · 박스 걸림 · 13:22"><div class="f-lock"><span class="clock">13:22</span><div class="f-noti"><p class="app"><span>JISOAR 알림 · 텔레그램</span><span>지금</span></p><p>[알람 발생] 본선 2구간 · 박스 걸림 · 13:22</p></div></div></div></li>
 <li><time>13:22:10</time><h3>그 순간 CCTV 화면 저장 <small>옵션</small></h3>
-<div class="f-pic"><img src="/assets/factory/step-cctv.webp?v=20261211b" width="800" height="500" alt="시연 화면: 알람 순간에 저장된 포장 라인 카메라 스냅샷, 13시 22분 00초" loading="lazy" decoding="async"></div></li>
+<div class="f-pic"><img src="/assets/factory/step-cctv.webp?v=20261211c" width="800" height="500" alt="시연 화면: 알람을 받은 시점에 저장된 포장 라인 카메라 화면 한 장, 13시 22분 00초" loading="lazy" decoding="async"></div></li>
 <li><time>퇴근 후</time><h3>정지 기록으로 원인 확인</h3>
-<div class="f-pic"><img src="/assets/factory/step-log.webp?v=20261211b" width="800" height="500" alt="시연 화면: 알람 기록 목록. 13시 22분 본선 2구간 박스 걸림 6분 등 시각·설비·내용·지속 시간이 시간순으로 정리된 장면" loading="lazy" decoding="async"></div></li>
+<div class="f-pic"><img src="/assets/factory/step-log.webp?v=20261211c" width="800" height="500" alt="시연 화면: 알람 기록 목록. 13시 22분 본선 2구간 박스 걸림 6분 등 시각·설비·내용·지속 시간이 시간순으로 정리된 장면" loading="lazy" decoding="async"></div></li>
 </ol>
 <p class="f-note">그림은 모두 시연 화면 · 가상 데이터이고, 시각은 흐름을 보여 주는 예시입니다. 휴대폰 알림은 실제 문구를 단순하게 옮긴 예시입니다. CCTV 화면 저장은 공장에 이미 있는 IP 카메라를 연결하는 옵션입니다.</p>
 
@@ -73,7 +73,7 @@
 <div><dt>휴대폰 알람</dt><dd>설비가 멈추거나 알람이 뜨면 텔레그램으로 바로 알리고, 풀리면 풀렸다고도 알립니다. 받는 사람 5명까지 기본 포함입니다.</dd></div>
 <div><dt>정지·알람 이력 확인</dt><dd>설비가 멈춘 시각과 전후 알람 기록을 시간순으로 확인합니다.</dd></div>
 <div><dt>정지 시간·생산량 기록</dt><dd>설비별 정지 시간과 생산 수량, 알람 기록(시각·설비·내용)이 남습니다.</dd></div>
-<div><dt>CCTV 연동 <small>옵션</small></dt><dd>공장에 이미 있는 IP 카메라를 연결해, 알람이 뜬 순간의 화면 한 장을 알람 기록에 붙입니다. 카메라 설치·녹화기 교체·영상 상시 녹화는 하지 않습니다. 연결할 수 있는지는 카메라·녹화기 모델을 보고 먼저 알려 드립니다.</dd></div>
+<div><dt>CCTV 연동 <small>옵션</small></dt><dd>공장에 이미 있는 IP 카메라를 연결해, 알람을 받은 시점의 카메라 화면 한 장을 알람 기록에 붙입니다. 카메라 설치·녹화기 교체·영상 상시 녹화는 하지 않습니다. 연결할 수 있는지는 카메라·녹화기 모델을 보고 먼저 알려 드립니다.</dd></div>
 <div class="wide"><dt>여러 회사 PLC와 PLC 없는 설비</dt><dd>LS·미쓰비시·지멘스·오므론·델타 등 PLC는 각 회사 통신 방식이나 Modbus로 읽습니다. PLC가 없거나 통신이 막힌 오래된 설비는 전류 센서(돌고 있는지)와 카운터 센서(몇 개 만들었는지)를 달아 가동·정지와 생산 수량을 봅니다.</dd></div>
 </dl>
 <ul class="f-bound">
@@ -85,6 +85,7 @@
 <section class="f-sec soft" id="cost" aria-labelledby="cost-h"><div class="wrap">
 <h2 class="f-h2" id="cost-h">비용과 설치</h2>
 <p class="f-lead">모든 가격은 부가세 별도입니다.</p>
+<p class="f-rule">수도권(서울·경기·인천) 밖은 모든 현장 방문(진단·시범·구축·회수·출동)에 출장비가 따로 듭니다.</p>
 <table class="f-spec">
 <thead><tr><th scope="col">읽는 값</th><th scope="col">알림</th><th scope="col">설치</th><th scope="col">비용</th></tr></thead>
 <tbody><tr><td data-h="읽는 값">운전·알람·생산 수·온도<small>설비 5대, 설비당 신호 10개 이내</small></td><td data-h="알림">휴대폰 텔레그램<small>5명까지, 알림톡·문자는 옵션</small></td><td data-h="설치">설비 1대 2주 시범부터<small>시범: 설비 1대 연결, 화면·알람 확인</small><small>구축: 현장 연결 1회(주로 주말)</small></td><td data-h="비용">시범 50만 / 첫 3곳 220만 / 표준 350만 원<small>부가세 별도</small></td></tr></tbody>
@@ -92,7 +93,7 @@
 
 <div class="f-pair">
 <div><p class="k">표준 구축가</p><p class="won"><b>350만 원</b></p><p>설비 5대까지, 설비당 신호 10개 이내, 통신 방식 1종(LS·미쓰비시 MC·지멘스 S7·오므론 FINS·OPC UA·Modbus TCP/RTU 중, 델타 등 Modbus 지원 PLC 포함), 2D 현황 화면 1개(가동·정지 시간, 생산 수량, 알람 기록), 텔레그램 알람(발생·해제, 5명까지), 현장 연결 1회(주로 주말, 설비가 돌 때 확인이 필요하면 일정 협의). 기록 보관 기간은 견적 때 서버 용량에 맞춰 정합니다.</p></div>
-<div><p class="k">초기 사례 파트너가 · 첫 3개 공장</p><p class="won"><b>220만 원</b></p><p>표준 구축과 같은 범위입니다. 실제 운영 화면과 도입 소감 공개에 동의해 주시는 조건입니다. 공개 전에 고객 확인을 받고, 화면 속 회사명·제품명은 가립니다. 회사명은 비공개로 할 수 있습니다. 유지보수 약정은 없습니다. 4번째 공장부터 표준가입니다.</p></div>
+<div><p class="k">초기 사례 파트너가 · 첫 3개 공장</p><p class="won"><b>220만 원</b></p><p>표준 구축과 같은 범위입니다. 실제 운영 화면과 도입 소감 공개에 동의해 주시는 조건입니다. 공개할 운영 화면과 도입 소감, 게시할 곳은 게시 전에 고객의 서면 승인을 받습니다. 회사명·제품명 등 공장을 알아볼 수 있는 정보는 가립니다. 유지보수 약정은 없습니다. 4번째 공장부터 표준가입니다.</p></div>
 </div>
 <p class="f-honest">지금 첫 설치 공장 3곳을 찾고 있습니다(현재 설치 사례 없음).</p>
 
@@ -106,18 +107,18 @@
 <ul class="f-rows">
 <li><span>카카오 알림톡·문자 알람<small>5명까지, 승인된 표준 문구 기준. 발송비 실비</small></span><b>+30만 원</b></li>
 <li><span>보고서 자동화<small>일·주 생산량·가동률·알람 요약 메일과 월 요약 PDF</small></span><b>+60만 원</b></li>
-<li><span>설비 추가<small>6~10대는 1대당 +20만 원(신호 10개 이내, 같은 통신 방식). 10대 넘거나 여러 라인이면 따로 견적</small></span><b>+20만 원</b></li>
+<li><span>설비 추가<small>한 라인에서 5대를 넘는 6~10번째 설비, 같은 통신 방식 기준(설비당 신호 10개 이내). 10대 넘거나 여러 라인이면 따로 견적</small></span><b>1대당 +20만 원</b></li>
 <li><span>통신 방식 추가<small>다른 회사 PLC·다른 통신 방식이 섞일 때 1종당. 처음 다루는 방식은 80만 원부터</small></span><b>+50만 원</b></li>
 <li><span>PLC 없는 설비 센서 연결<small>1대당 가동·정지와 생산 수량. 전기함 안 작업은 공장 전기 담당자와 함께</small></span><b>견적</b></li>
-<li><span>기존 CCTV 연결<small>공장에 있는 IP 카메라·녹화기가 영상 주소(RTSP)를 내보낼 때. 알람 순간 사진만 저장, 상시 녹화 없음. 카메라 설치·교체는 하지 않음</small></span><b>견적</b></li>
+<li><span>기존 CCTV 연결<small>공장에 있는 IP 카메라·녹화기가 영상 주소(RTSP)를 내보낼 때. 알람을 받은 시점의 카메라 화면 한 장만 저장, 상시 녹화 없음. 카메라 설치·교체는 하지 않음</small></span><b>견적</b></li>
 <li><span>3D 현장 화면<small>공장 배치를 3D로 옮긴 현장 화면. 기본 운영 화면은 2D</small></span><b>견적</b></li>
 </ul>
 <h3 class="f-h3">유지보수</h3>
 <p class="f-rule">하자 보수 3개월 · 유지보수는 약정 없이 필요할 때만</p>
 <ul class="f-rows">
-<li><span>유지보수 기본<small>서버·백업·원격 점검, 원격 장애 대응 월 2회. 인터넷이 없는 공장은 원격 대신 현장 출동 기준</small></span><b>월 10만 원</b></li>
+<li><span>유지보수 기본<small>서버·백업·원격 점검, 원격 장애 대응 월 2회. 인터넷이 없는 공장은 원격 점검이 어려워, 필요하면 현장 출동(회당 30만 원)으로 진행합니다.</small></span><b>월 10만 원</b></li>
 <li><span>유지보수 표준<small>기본 + 월 1회 점검 보고, 화면 소폭 수정 월 1건</small></span><b>월 15만 원</b></li>
-<li><span>현장 출동<small>유지보수 중 현장 방문 1회</small></span><b>30만 원</b></li>
+<li><span>현장 출동<small>현장 방문 점검·조치 1회(유지보수 계약이 없어도 가능, 수도권 밖은 출장비 별도)</small></span><b>30만 원</b></li>
 </ul>
 <p class="f-small">포함하지 않는 것: 수집용 PC·통신 변환기·서버 비용(실비, 견적에 따로 표시), PLC 프로그램 수정, 설비 제어·쓰기, 안전 관련 기능, 네트워크 배선 공사, PLC 통신 카드 구매, CCTV 카메라·녹화기 구매와 설치, 영상 상시 녹화. 수도권(서울·경기·인천) 밖 현장 방문은 출장비가 따로 듭니다.</p>
 <p class="f-small">결제 금액(부가세 제외)의 10%는 <a href="https://gosranhi.com/" target="_blank" rel="noopener">고스란히</a>로 보냅니다.</p>
@@ -140,9 +141,9 @@
 <details><summary>보안은 괜찮나요?</summary><p class="a">값을 읽기만 하고, 설비망과 사무망을 나누는 구성을 권해 드립니다. 바깥 접속은 공장 보안 정책(VPN 등)에 맞춥니다.</p></details>
 <details><summary>우리 PLC도 되나요?</summary><p class="a">PLC 앞면 모델명 사진이 있으면 1차 확인에 도움이 됩니다. 모델을 모르셔도 상담할 수 있습니다.</p></details>
 <details><summary>PLC가 없는 옛날 기계도 되나요?</summary><p class="a">됩니다. 센서를 달아 가동·정지와 생산 수량을 봅니다. 전기함 안 작업은 공장 전기 담당자와 같이 합니다.</p></details>
-<details><summary>CCTV도 연결되나요?</summary><p class="a">공장에 이미 있는 IP 카메라나 녹화기가 영상 주소(RTSP)를 내보내면, 알람이 뜬 순간의 화면을 알람 기록에 붙일 수 있습니다. 오래된 아날로그 카메라는 어려울 수 있어 카메라·녹화기 모델 사진을 먼저 받아 확인합니다. 카메라를 새로 달거나 영상을 계속 녹화하는 일은 하지 않습니다. 촬영 안내판과 근로자 안내는 공장에서 맡아 주셔야 합니다.</p></details>
+<details><summary>CCTV도 연결되나요?</summary><p class="a">공장에 이미 있는 IP 카메라나 녹화기가 영상 주소(RTSP)를 내보내면, 알람을 받은 시점의 카메라 화면을 알람 기록에 붙일 수 있습니다. 오래된 아날로그 카메라는 어려울 수 있어 카메라·녹화기 모델 사진을 먼저 받아 확인합니다. 카메라를 새로 달거나 영상을 계속 녹화하는 일은 하지 않습니다. 연결 전에 저장할 카메라·촬영 범위, 저장한 화면의 보관 기간·열람 권한·삭제 방법을 공장과 정합니다. 촬영 안내판과 근로자 안내는 공장에서 맡아 주셔야 합니다.</p></details>
 <details><summary>얼마나 걸리나요?</summary><p class="a">보통 2~3주입니다. 설비 수와 통신 방식에 따라 달라져서 견적 때 날짜를 정합니다.</p></details>
-<details><summary>설비가 많으면요?</summary><p class="a">5대까지는 표준 구축에 들어 있습니다. 6~10대는 1대당 20만 원을 더하고, 10대가 넘거나 여러 라인이면 따로 견적 드립니다.</p></details>
+<details><summary>설비가 많으면요?</summary><p class="a">5대까지는 표준 구축에 들어 있습니다. 한 라인에서 5대를 넘는 6~10번째 설비, 같은 통신 방식 기준으로 1대당 +20만 원입니다. 10대가 넘거나 여러 라인이면 따로 견적 드립니다.</p></details>
 </div>
 </div></section>
 
@@ -158,13 +159,13 @@
 <li><b>PLC 회사·모델</b>모르면 비워 두셔도 됩니다. 모델명 사진이 있으면 1차 확인에 도움이 됩니다</li>
 <li><b>알고 싶은 것</b>정지 시간, 생산량, 알람 등</li>
 </ul>
-<p class="f-rule">메일로 상담을 접수합니다. 유료 진행은 견적과 조건에 합의한 뒤 확정합니다.</p>
-<div class="f-actions left"><a class="btn blue" href="mailto:hello@jisoar.com?subject=%5B%EA%B3%B5%EC%9E%A5%5D%20%EC%8B%9C%EB%B2%94%20%EC%84%A4%EC%B9%98%20%EC%83%81%EB%8B%B4">무료 상담 메일 쓰기</a><a class="btn line" href="https://open.kakao.com/me/jettpak" target="_blank" rel="noopener noreferrer">카카오톡으로 문의</a></div>
+<p class="f-rule">메일이나 카카오톡으로 상담을 접수합니다. 유료 진행은 견적과 조건에 합의한 뒤 확정합니다.</p>
+<div class="f-actions left"><a class="btn blue" href="mailto:hello@jisoar.com?subject=%5B%EA%B3%B5%EC%9E%A5%5D%20%EC%8B%9C%EB%B2%94%20%EC%84%A4%EC%B9%98%20%EC%83%81%EB%8B%B4&amp;body=%EA%B3%B5%EC%9E%A5%20%EC%9C%84%EC%B9%98%28%EC%8B%9C%C2%B7%EA%B5%B0%29%3A%20%0A%EC%84%A4%EB%B9%84%20%EC%A2%85%EB%A5%98%EC%99%80%20%EB%8C%80%EC%88%98%3A%20%0APLC%20%ED%9A%8C%EC%82%AC%C2%B7%EB%AA%A8%EB%8D%B8%28%EB%AA%A8%EB%A5%B4%EB%A9%B4%20%EB%B9%84%EC%9B%8C%20%EB%91%90%EC%85%94%EB%8F%84%20%EB%90%A9%EB%8B%88%EB%8B%A4.%20%EB%AA%A8%EB%8D%B8%EB%AA%85%20%EC%82%AC%EC%A7%84%EC%9D%B4%20%EC%9E%88%EC%9C%BC%EB%A9%B4%201%EC%B0%A8%20%ED%99%95%EC%9D%B8%EC%97%90%20%EB%8F%84%EC%9B%80%EC%9D%B4%20%EB%90%A9%EB%8B%88%EB%8B%A4%29%3A%20%0A%EC%95%8C%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EA%B2%83%28%EC%A0%95%EC%A7%80%20%EC%8B%9C%EA%B0%84%2C%20%EC%83%9D%EC%82%B0%EB%9F%89%2C%20%EC%95%8C%EB%9E%8C%20%EB%93%B1%29%3A%20%0A">무료 상담 메일 쓰기</a><a class="btn line" href="https://open.kakao.com/me/jettpak" target="_blank" rel="noopener noreferrer">카카오톡으로 문의</a></div>
 </div></section>
 </main>
 <footer><div class="wrap"><span>© 2026 JISOAR · 지소어 · 사업자등록번호 294-03-01774</span><nav aria-label="하단 메뉴"><a href="/">홈</a><a href="/work/">작업 사례</a><a href="/services/">서비스</a><a href="https://studio.jisoar.com/" target="_blank" rel="noopener">작업실</a><a href="https://www.threads.com/@jisoar.studio" target="_blank" rel="noopener">스레드</a><a href="/about/">소개</a><a href="/contact/">문의</a></nav><a href="mailto:hello@jisoar.com">hello@jisoar.com</a></div></footer>
 <script src="/assets/marketing.js?v=20260911b" defer></script>
-<script src="/assets/factory.js?v=20261211b" defer></script>
+<script src="/assets/factory.js?v=20261211c" defer></script>
 <script src="/assets/visit.js?v=20261201" defer></script>
 </body>
 </html>
