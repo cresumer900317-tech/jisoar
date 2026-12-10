@@ -124,7 +124,7 @@ html:not(.anim) .tsteps button{color:var(--ink);cursor:default}
 .pan.wide{aspect-ratio:1552/744}
 
 /* 앱 두 개 */
-.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px;margin-top:56px}
+.apps{display:grid;grid-template-columns:minmax(0,760px);gap:64px;margin-top:56px} /* 앱 1개라 한 칸(오른쪽 빈칸 없음) */
 .apps article{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;align-items:start}
 .apps .ph{border:8px solid #111;border-radius:32px;overflow:hidden;background:#111}
 .apps h3{font-size:24px;letter-spacing:-.03em}
@@ -205,7 +205,7 @@ html:not(.anim) .tsteps button{color:var(--ink);cursor:default}
 .sw2 .from{margin-top:14px;font-size:17px;font-weight:700;color:var(--ink)}
 .sw2 .facts2{margin-top:18px}
 .sw2 .actions{margin-top:20px;align-items:center;gap:12px 24px}
-.apps-more{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;color:#33445a}
+.apps-more{max-width:760px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;color:#33445a}
 .apps-more .more{margin-left:10px}
 @media(max-width:1000px){
   .sw2{grid-template-columns:1fr}

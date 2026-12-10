@@ -19,13 +19,19 @@
 .f-play:hover{border-color:var(--ink)}
 .f-play[hidden]{display:none}
 .f-win video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#f3f1ec}
-.f-screen figcaption{margin-top:12px;font-size:13px;color:var(--mut);text-align:center}
+.f-screen figcaption{margin-top:14px;font-size:16px;color:#33445a;text-align:center}
 .f-tiers{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;margin-top:56px;padding-top:24px;border-top:1px solid var(--ink)}
 .f-tiers li{padding:0 36px;font-size:18px;color:#33445a}
 .f-tiers li+li{border-left:1px solid var(--line)}
 .f-tiers b{margin-left:8px;font-size:clamp(22px,2.2vw,30px);font-weight:800;letter-spacing:-.03em;color:var(--ink)}
 .f-tiers li.vat{font-size:14px;color:var(--mut)}
 .f-honest{margin-top:16px;font-size:15px;font-weight:600;color:var(--ink)}
+.f-ro{margin-top:18px;font-size:14px;color:#33445a}
+/* 조건·약속 문장: 작은 회색 글보다 한 단계 진하게 */
+.f-rule{margin-top:16px;font-size:15px;line-height:1.6;color:var(--ink);max-width:52em}
+.f-h3+.f-rule{margin:0 0 14px;font-weight:600}
+.f-trust{margin-top:16px;font-size:clamp(16px,1.5vw,19px);font-weight:600;color:var(--ink);max-width:40em}
+.f-sec.soft .f-actions.left{margin-top:40px}
 
 /* 구역 공통 */
 .f-sec{padding:120px 0;border-top:1px solid var(--line)}
