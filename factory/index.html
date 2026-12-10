@@ -58,12 +58,12 @@
 <div class="f-pic"><img src="/assets/factory/step-jam.webp?v=20261211" width="800" height="500" alt="시연 화면: 빨갛게 표시된 컨베이어 구간 위에 박스가 멈춰 있는 장면" loading="lazy" decoding="async"><span class="f-tagline"><i></i>본선 2구간 · 박스 걸림</span></div></li>
 <li><time>13:22:03</time><h3>공장장 휴대폰에 알림</h3>
 <div class="f-pic f-phone" role="img" aria-label="휴대폰 알림 예시: [알람 발생] 본선 2구간 · 박스 걸림 · 13:22"><div class="f-lock"><span class="clock">13:22</span><div class="f-noti"><p class="app"><span>JISOAR 알림 · 텔레그램</span><span>지금</span></p><p>[알람 발생] 본선 2구간 · 박스 걸림 · 13:22</p></div></div></div></li>
-<li><time>13:22:10</time><h3>그 순간 CCTV 화면 저장</h3>
+<li><time>13:22:10</time><h3>그 순간 CCTV 화면 저장 <small>옵션</small></h3>
 <div class="f-pic"><img src="/assets/factory/step-cctv.webp?v=20261211" width="800" height="500" alt="시연 화면: 알람 순간에 저장된 포장 라인 카메라 스냅샷, 13시 22분 00초" loading="lazy" decoding="async"></div></li>
 <li><time>퇴근 후</time><h3>하루를 되감아 원인 확인</h3>
 <div class="f-pic"><img src="/assets/factory/step-replay.webp?v=20261211" width="800" height="500" alt="시연 화면: 하루 기록 막대를 13시 22분으로 되감아 그때의 공장 상태를 보는 장면" loading="lazy" decoding="async"></div></li>
 </ol>
-<p class="f-note">그림은 모두 시연 화면 · 가상 데이터입니다. 휴대폰 알림은 실제 문구를 단순하게 옮긴 예시입니다.</p>
+<p class="f-note">그림은 모두 시연 화면 · 가상 데이터입니다. 휴대폰 알림은 실제 문구를 단순하게 옮긴 예시입니다. CCTV 화면 저장은 공장에 이미 있는 IP 카메라를 연결하는 옵션입니다.</p>
 
 <h3 class="f-h3">할 수 있는 것</h3>
 <dl class="f-can">
@@ -72,7 +72,7 @@
 <div><dt>휴대폰 알람</dt><dd>설비가 멈추거나 알람이 뜨면 텔레그램으로 바로 알리고, 풀리면 풀렸다고도 알립니다. 받는 사람 5명까지 기본 포함입니다.</dd></div>
 <div><dt>하루 되감기</dt><dd>기록된 값으로 지난 시간을 1배·10배·60배로 다시 보며 언제, 왜 멈췄는지 확인합니다.</dd></div>
 <div><dt>정지 시간·생산량 기록</dt><dd>설비별 정지 시간과 생산 수량, 알람 기록(시각·설비·내용)이 남습니다.</dd></div>
-<div><dt>CCTV 연동 <small>옵션</small></dt><dd>알람이 뜬 순간의 카메라 화면을 알람 기록과 함께 저장합니다.</dd></div>
+<div><dt>CCTV 연동 <small>옵션</small></dt><dd>공장에 이미 있는 IP 카메라를 연결해, 알람이 뜬 순간의 화면 한 장을 알람 기록에 붙입니다. 카메라 설치·녹화기 교체·영상 상시 녹화는 하지 않습니다. 연결할 수 있는지는 카메라·녹화기 모델을 보고 먼저 알려 드립니다.</dd></div>
 <div class="wide"><dt>여러 회사 PLC와 PLC 없는 설비</dt><dd>LS·미쓰비시·지멘스·오므론·델타 등 PLC는 각 회사 통신 방식이나 Modbus로 읽습니다. PLC가 없거나 통신이 막힌 오래된 설비는 전류 센서(돌고 있는지)와 카운터 센서(몇 개 만들었는지)를 달아 가동·정지와 생산 수량을 봅니다.</dd></div>
 </dl>
 <ul class="f-bound">
@@ -107,6 +107,7 @@
 <li><span>설비 추가<small>1대당, 신호 10개 이내, 같은 통신 방식</small></span><b>+20만 원</b></li>
 <li><span>통신 방식 추가<small>다른 회사 PLC·다른 통신 방식이 섞일 때 1종당. 처음 다루는 방식은 80만 원부터</small></span><b>+50만 원</b></li>
 <li><span>PLC 없는 설비 센서 연결<small>1대당 가동·정지와 생산 수량. 전기함 안 작업은 공장 전기 담당자와 함께</small></span><b>견적</b></li>
+<li><span>기존 CCTV 연결<small>공장에 있는 IP 카메라·녹화기가 영상 주소(RTSP)를 내보낼 때. 알람 순간 사진만 저장, 상시 녹화 없음. 카메라 설치·교체는 하지 않음</small></span><b>견적</b></li>
 </ul>
 <h3 class="f-h3">유지보수</h3>
 <ul class="f-rows">
@@ -114,7 +115,7 @@
 <li><span>유지보수 표준<small>기본 + 월 1회 점검 보고, 화면 소폭 수정 월 1건</small></span><b>월 15만 원</b></li>
 <li><span>현장 출동<small>유지보수 중 현장 방문 1회</small></span><b>30만 원</b></li>
 </ul>
-<p class="f-small">포함하지 않는 것: PLC 프로그램 수정, 설비 제어·쓰기, 안전 관련 기능, 네트워크 배선 공사, PLC 통신 카드 구매. 수도권 밖 현장 방문은 출장비가 따로 듭니다.</p>
+<p class="f-small">포함하지 않는 것: PLC 프로그램 수정, 설비 제어·쓰기, 안전 관련 기능, 네트워크 배선 공사, PLC 통신 카드 구매, CCTV 카메라·녹화기 구매와 설치, 영상 상시 녹화. 수도권 밖 현장 방문은 출장비가 따로 듭니다.</p>
 <p class="f-small">결제 금액(부가세 제외)의 10%는 <a href="https://gosranhi.com/" target="_blank" rel="noopener">고스란히</a>로 보냅니다.</p>
 </div></section>
 
@@ -134,6 +135,7 @@
 <details><summary>보안은 괜찮나요?</summary><p class="a">값을 읽기만 하고, 설비망과 사무망을 나누는 구성을 권해 드립니다. 바깥 접속은 공장 보안 정책(VPN 등)에 맞춥니다.</p></details>
 <details><summary>우리 PLC도 되나요?</summary><p class="a">PLC 앞면 모델명 사진 한 장이면 상담 때 가능 여부를 먼저 말씀드립니다. 모델을 모르셔도 괜찮습니다.</p></details>
 <details><summary>PLC가 없는 옛날 기계도 되나요?</summary><p class="a">됩니다. 센서를 달아 가동·정지와 생산 수량을 봅니다. 전기함 안 작업은 공장 전기 담당자와 같이 합니다.</p></details>
+<details><summary>CCTV도 연결되나요?</summary><p class="a">공장에 이미 있는 IP 카메라나 녹화기가 영상 주소(RTSP)를 내보내면, 알람이 뜬 순간의 화면을 알람 기록에 붙일 수 있습니다. 오래된 아날로그 카메라는 어려울 수 있어 카메라·녹화기 모델 사진을 먼저 받아 확인합니다. 카메라를 새로 달거나 영상을 계속 녹화하는 일은 하지 않습니다. 촬영 안내판과 근로자 안내는 공장에서 맡아 주셔야 합니다.</p></details>
 <details><summary>얼마나 걸리나요?</summary><p class="a">보통 2~3주입니다. 설비 수와 통신 방식에 따라 달라져서 견적 때 날짜를 정합니다.</p></details>
 <details><summary>설비가 많으면요?</summary><p class="a">5대가 넘거나 여러 라인이면 따로 견적 드립니다.</p></details>
 </div>

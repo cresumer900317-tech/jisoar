@@ -45,6 +45,7 @@
 .f-steps time{display:block;font:700 clamp(28px,3vw,46px)/1.1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .f-steps time.alarm{color:#d4301f}
 .f-steps h3{margin:8px 0 18px;font-size:18px;letter-spacing:-.02em}
+.f-steps h3 small{margin-left:6px;font-size:14px;font-weight:600;color:var(--accent)}
 .f-pic{position:relative;aspect-ratio:16/10;overflow:hidden;border:1px solid var(--line);background:#f3f1ec}
 .f-pic img{width:100%;height:100%;object-fit:cover}
 .f-tagline{position:absolute;left:5%;top:20%;display:flex;align-items:center;gap:6px;padding:4px 8px;background:#fff;border:1.5px solid #d4301f;font-size:12px;font-weight:700;white-space:nowrap}
