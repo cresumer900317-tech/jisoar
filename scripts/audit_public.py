@@ -9,8 +9,9 @@ ROUTES = ['', 'about', 'work', 'services', 'contact',
           'products/wedding', 'products/guild-lounge', 'privacy']
 REDIRECTS = {'ranklab': 'https://jirading.com/'}
 JIPICK = 'https://jipick.com/'
-EXPECTED = {'주요 메뉴': ['/work/', '/services/', JIPICK, '/about/'],
-            '하단 메뉴': ['/work/', '/services/', 'https://jirading.com/', JIPICK, '/about/', '/contact/']}
+EXPECTED = {'주요 메뉴': ['/work/', '/services/', '/#software', '/about/'],
+            '하단 메뉴': ['/work/', '/services/', '/factory/', JIPICK, 'https://studio.jisoar.com/',
+                       'https://www.threads.com/@jisoar.studio', '/about/', '/contact/']}
 
 
 class Page(HTMLParser):
