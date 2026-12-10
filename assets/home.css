@@ -190,3 +190,25 @@ html:not(.anim) .tsteps button{color:var(--ink);cursor:default}
   .trust-card{grid-template-columns:1fr;gap:22px}
 }
 .motion[hidden]{display:none}
+
+/* 2026-12-11 소프트웨어 칸: 공장 모니터링 + 지픽 두 단(가는 세로줄로 구분) */
+.sw2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:48px;border-top:2px solid var(--ink)}
+.sw2 article{padding:32px 40px 0 0}
+.sw2 article+article{padding:32px 0 0 40px;border-left:1px solid var(--line)}
+.sw2 figure{margin:0 0 26px}
+.sw2 video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#eef0f4}
+#factory video{border:1px solid #c9d1db;background:#f3f1ec}
+.sw2 .when{margin-top:10px}
+.sw2 h3{margin-top:8px;font-size:clamp(22px,2vw,28px);line-height:1.35;letter-spacing:-.035em}
+.sw2 p{margin-top:12px;font-size:16px;color:#33445a}
+.sw2 p .s{display:block}
+.sw2 .from{margin-top:14px;font-size:17px;font-weight:700;color:var(--ink)}
+.sw2 .facts2{margin-top:18px}
+.sw2 .actions{margin-top:20px;align-items:center;gap:12px 24px}
+.apps-more{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;color:#33445a}
+.apps-more .more{margin-left:10px}
+@media(max-width:1000px){
+  .sw2{grid-template-columns:1fr}
+  .sw2 article,.sw2 article+article{padding:28px 0 0;border-left:0}
+  .sw2 article+article{margin-top:48px;border-top:1px solid var(--line)}
+}
