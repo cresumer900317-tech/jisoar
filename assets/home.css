@@ -353,3 +353,4 @@ body{background:#f4f4f0;background-image:linear-gradient(rgba(21,24,28,.035) 1px
 }
 @media(max-width:720px){body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}.sticky-cta{padding-bottom:env(safe-area-inset-bottom)}}
 @media(prefers-reduced-motion:reduce){.belt ul,.caret{animation:none!important}}
+@media(max-width:1000px){#hero-h .s:last-child{color:var(--signal)}.eyebrow{color:var(--signal)}}
