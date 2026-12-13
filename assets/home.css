@@ -236,7 +236,7 @@ body{background:#f2f1eb}
 
 /* 히어로: 1100px 이상 두 칸 grid — 글 칸 최소 560px 보장(§4). 거터는 margin, 폭은 min() */
 @media(min-width:1100px){
-  .film .pin{grid-template-columns:minmax(560px,7fr) minmax(0,5fr);column-gap:clamp(32px,4vw,80px);padding-top:72px;padding-bottom:96px}
+  .film .pin{grid-template-columns:minmax(560px,8fr) minmax(0,5fr);column-gap:clamp(32px,4vw,80px);padding-top:72px;padding-bottom:96px}
 }
 @media(min-width:721px){
   #hero-h .s{display:block;white-space:nowrap}
@@ -361,4 +361,12 @@ body{background:#f2f1eb;background-image:linear-gradient(rgba(18,21,24,.045) 1px
   main::before{left:calc(50% - 680px - 56px)}
   main::after{right:calc(50% - 680px - 56px)}
   .dwg-marks{display:block;position:absolute;top:10px;left:50%;transform:translateX(-50%);font:600 11px var(--mono);letter-spacing:.6em;color:var(--ink-mut);z-index:2;pointer-events:none;white-space:nowrap}
+}
+
+/* redesign3 §8-5: 390px에서 누를 수 있는 것은 높이 44px 이상 */
+@media(max-width:720px){
+  .bar .btn{min-height:44px}
+  .motion{min-height:44px}
+  .more{display:inline-flex;align-items:center;min-height:44px}
+  footer a{display:inline-flex;align-items:center;min-height:44px}
 }
