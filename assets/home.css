@@ -212,3 +212,110 @@ html:not(.anim) .tsteps button{color:var(--ink);cursor:default}
   .sw2 article,.sw2 article+article{padding:28px 0 0;border-left:0}
   .sw2 article+article{margin-top:48px;border-top:1px solid var(--line)}
 }
+
+/* ===== 2026-12-13 디자인 개선: "견적서 같은 장부" =====
+   종이색 바탕 + 잉크 + 신호 주황 한 색. 실제 화면·숫자·가격이 주인공.
+   둥근 모서리/그림자/그라데이션 대신 얇은 괘선, 큰 숫자, 비대칭 배치. */
+:root{--signal:#c2410c;--signal-l:#ff8a50;--paper:#f7f5ef;--paper2:#efe9dd;--amber:#e8a33d}
+body{background:#fbfaf7}
+.bar{background:rgba(251,250,247,.97);border-bottom:2px solid var(--ink)}
+.btn{border-radius:2px}
+.btn.blue{background:var(--signal);border-color:var(--signal)}
+.btn.blue:hover{background:#9a3409;border-color:#9a3409}
+.more:hover{color:var(--signal)}
+.tag{color:var(--signal)}
+.tag i{display:inline-block;margin-right:10px;padding:1px 7px;border:1.5px solid var(--signal);font-style:normal;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;vertical-align:2px}
+::selection{background:var(--signal);color:#fff}
+
+/* 히어로: 왼쪽 타이포 + 오른쪽으로 밀린 영상 프레임(비대칭) */
+@media(min-width:1001px){
+  .film{height:min(100svh,940px)}
+  .film .pin{justify-content:flex-start}
+  .film .frame{inset:104px 28px 28px 52%;border-radius:4px;box-shadow:24px 24px 0 var(--paper2)}
+  .film .shade{background:rgba(16,26,51,.16)}
+  .hero-c{width:min(720px,58%);padding:72px 24px 0 max(40px,calc((100vw - 1280px)/2 + 40px));text-align:left;color:var(--ink);text-shadow:none}
+  .eyebrow{color:var(--signal);letter-spacing:.02em}
+  .eyebrow-no{display:inline-block;margin-right:10px;padding:2px 8px;background:var(--ink);color:#fff;font-size:12px;font-weight:800;letter-spacing:.14em;vertical-align:2px}
+  #hero-h{font-size:clamp(42px,4.4vw,68px);line-height:1.1}
+  .sub{color:#33445a;max-width:34em}
+  .hero-actions{justify-content:flex-start}
+  .hero-actions .btn.line{color:var(--ink);border-color:var(--ink)}
+  .hero-actions .btn.line:hover{background:var(--ink);color:#fff}
+  .ask-label{color:var(--mut)}
+  .hero-c .ask{display:flex;width:min(560px,100%);background:#fff;border:1.5px solid var(--ink);border-radius:2px;color:var(--ink);box-shadow:6px 6px 0 var(--paper2)}
+  .hero-c .ask:hover{background:var(--paper)}
+  .hero-c .ask .enter{color:var(--signal);opacity:1;font-weight:800}
+}
+.hero-ledger{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:620px;margin-top:38px;border-top:2px solid var(--ink);text-align:left}
+.hero-ledger li{padding:14px 18px 0 0}
+.hero-ledger b{display:block;font-size:28px;line-height:1.1;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.hero-ledger b::after{content:"";display:block;width:26px;height:4px;margin-top:8px;background:var(--signal)}
+.hero-ledger span{display:block;margin-top:8px;font-size:13px;line-height:1.45;color:var(--mut)}
+
+/* 인트로: 가운데 정렬을 걷고 왼쪽 장부식으로 */
+.intro{text-align:left;padding-top:96px}
+.intro .big{margin:0;max-width:19em}
+.intro .copy{margin-left:0}
+.intro .actions{justify-content:flex-start}
+.intro .facts{justify-content:flex-start;border-top:1px solid var(--line);padding-top:20px}
+.belt{background:var(--ink);margin-top:80px}
+.belt li small{color:var(--amber);opacity:1}
+
+/* 섹션 번호 */
+.sec-index{display:flex;align-items:baseline;gap:22px;margin-bottom:64px;border-bottom:2px solid var(--ink);padding-bottom:18px}
+.sec-index span{font:800 clamp(44px,5vw,72px)/1 var(--display);color:transparent;-webkit-text-stroke:2px var(--signal);letter-spacing:-.02em}
+.sec-index p{font-size:16px;font-weight:600;color:#33445a}
+
+/* 사례: 각진 화면 + 오프셋 블록 + 살짝 기우는 3D */
+.pan{border-radius:2px;box-shadow:20px 20px 0 var(--paper2);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.case2.rev .pan{box-shadow:-20px 20px 0 var(--paper2)}
+@media(hover:hover){
+  .case2:hover .pan{transform:perspective(1200px) rotateY(-1.2deg) rotateX(1deg)}
+  .case2.rev:hover .pan{transform:perspective(1200px) rotateY(1.2deg) rotateX(1deg)}
+}
+.workflow{list-style:none;padding:0;border-top:1px solid var(--line);counter-reset:wf}
+.workflow li{counter-increment:wf;display:flex;gap:14px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line)}
+.workflow li::before{content:counter(wf,decimal-leading-zero);font-weight:800;color:var(--signal);font-variant-numeric:tabular-nums;font-size:14px}
+.facts2 b{color:var(--mut);font-size:14px}
+
+/* 가격: 잉크 바탕 장부, 숫자가 주인공 */
+#home-price{background:var(--ink);color:#fff;border-top:0}
+#home-price .sec-head h2{font-size:clamp(30px,3.2vw,44px);line-height:1.2;letter-spacing:-.035em}
+#home-price .sec-head h2::before{display:none}
+#home-price .sec-head p{color:#c7d0de;max-width:20em}
+#home-price .tag{color:var(--amber)}
+#home-price .tag i{border-color:var(--amber)}
+#home-price .svc{border-top:2px solid #fff}
+#home-price .svc>li{border-bottom:1px solid rgba(255,255,255,.18);padding:34px 0}
+#home-price .svc h3 small{color:var(--amber)}
+#home-price .svc p{color:#dbe3ee}
+#home-price .svc .from{margin-top:16px;font-size:clamp(28px,3vw,40px);line-height:1.15;font-weight:800;letter-spacing:-.03em;color:var(--signal-l);font-variant-numeric:tabular-nums}
+#home-price .more{color:#fff;text-decoration-color:var(--signal-l);text-decoration-thickness:2px}
+#home-price .more:hover{color:var(--signal-l)}
+
+/* 소프트웨어·약속 */
+.sw2{border-top:3px solid var(--signal)}
+.sw2 video{border-radius:2px;box-shadow:14px 14px 0 var(--paper2)}
+.h-sec.soft{background:var(--paper)}
+.pledge-band{background:var(--paper2)}
+.pledge-band .h2{max-width:16em}
+.close .mail{letter-spacing:-.03em}
+
+/* 모바일 하단 고정 CTA */
+.sticky-cta{display:none}
+@media(max-width:720px){
+  .hero-ledger{margin-top:28px}
+  .hero-ledger b{font-size:20px}
+  .hero-ledger li{padding-right:10px}
+  .film .frame{border-radius:4px;box-shadow:12px 12px 0 var(--paper2)}
+  .intro{padding-top:64px}
+  .sec-index{gap:14px;margin-bottom:40px}
+  .pan,.case2.rev .pan{box-shadow:12px 12px 0 var(--paper2)}
+  body{padding-bottom:58px}
+  .sticky-cta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;border-top:2px solid var(--ink)}
+  .sticky-cta a{display:flex;align-items:center;justify-content:center;padding:16px 10px;font-weight:800;font-size:16px;text-decoration:none}
+  .sticky-cta .sc-main{flex:1.6;background:var(--signal);color:#fff}
+  .sticky-cta .sc-sub{flex:1;background:var(--ink);color:#fff}
+  .motion{bottom:72px}
+}
+@media(prefers-reduced-motion:reduce){.pan{transition:none}.case2:hover .pan,.case2.rev:hover .pan{transform:none}}
