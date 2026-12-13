@@ -216,12 +216,12 @@ html:not(.anim) .tsteps button{color:var(--ink);cursor:default}
 /* ===== 2026-12-13 디자인 개선: "견적서 같은 장부" =====
    종이색 바탕 + 잉크 + 신호 주황 한 색. 실제 화면·숫자·가격이 주인공.
    둥근 모서리/그림자/그라데이션 대신 얇은 괘선, 큰 숫자, 비대칭 배치. */
-:root{--signal:#c2410c;--signal-l:#ff8a50;--paper:#f7f5ef;--paper2:#efe9dd;--amber:#e8a33d}
+:root{--signal:#1f6b45;--signal-l:#8fd0a8;--paper:#f7f5ef;--paper2:#efe9dd;--amber:#d9c27a}
 body{background:#fbfaf7}
 .bar{background:rgba(251,250,247,.97);border-bottom:2px solid var(--ink)}
 .btn{border-radius:2px}
 .btn.blue{background:var(--signal);border-color:var(--signal)}
-.btn.blue:hover{background:#9a3409;border-color:#9a3409}
+.btn.blue:hover{background:#174f33;border-color:#174f33}
 .more:hover{color:var(--signal)}
 .tag{color:var(--signal)}
 .tag i{display:inline-block;margin-right:10px;padding:1px 7px;border:1.5px solid var(--signal);font-style:normal;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;vertical-align:2px}
@@ -332,3 +332,24 @@ body{background:#fbfaf7}
   .hero-c{width:min(760px,92vw);margin:0 auto}
   #hero-h{font-size:clamp(38px,6vw,54px)}
 }
+
+/* 2026-12-13 리디자인2: 주황 제거, RUN 초록 + 도면 모눈 + 명판 문법 (Claude/Codex/agy 교차검토) */
+:root{--signal:#1f6b45;--signal-l:#8fd0a8;--paper:#f4f4f0;--paper2:#e9eae2}
+body{background:#f4f4f0;background-image:linear-gradient(rgba(21,24,28,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(21,24,28,.035) 1px,transparent 1px);background-size:56px 56px}
+.eyebrow,.tag,.when{font-family:"IBM Plex Mono",ui-monospace,monospace;letter-spacing:.02em}
+#hero-h{word-break:keep-all;overflow-wrap:break-word}
+.hero-ledger b{color:var(--ink)}
+@media(min-width:1001px){.film{height:auto;min-height:min(100svh,940px)}}
+@media(min-width:721px) and (max-width:1000px){
+  .film{height:auto;min-height:0}
+  .film .pin{flex-direction:column;align-items:stretch;height:auto;padding:112px 24px 0;gap:28px;overflow:visible}
+  .film .frame{position:relative;inset:auto;order:2;aspect-ratio:16/10}
+  .film .shade{display:none}
+  .hero-c{order:1;width:auto;margin:0;padding:0;text-align:left;color:var(--ink);text-shadow:none}
+  .eyebrow{color:var(--signal)}
+  .sub{color:#33445a}
+  .hero-actions{justify-content:flex-start}
+  .hero-actions .btn.line{color:var(--ink);border-color:var(--ink)}
+}
+@media(max-width:720px){body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}.sticky-cta{padding-bottom:env(safe-area-inset-bottom)}}
+@media(prefers-reduced-motion:reduce){.belt ul,.caret{animation:none!important}}
