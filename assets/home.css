@@ -370,3 +370,51 @@ body{background:#f2f1eb;background-image:linear-gradient(rgba(18,21,24,.045) 1px
   .more{display:inline-flex;align-items:center;min-height:44px}
   footer a{display:inline-flex;align-items:center;min-height:44px}
 }
+
+/* ===== redesign4 (2026-12-13) =====
+   1) 첫 화면 사무실 사진(사람·책상 영상) 제거 → 이 페이지에 이미 있는 사실만 모은 운전 현황판.
+   2) 폰: 두 줄 머리띠가 56px 높이에 갇혀 메뉴 줄이 투명하게 내용 위로 겹치던 문제, 움직임 버튼이 본문을 가리던 문제.
+   3) 명판·캡션 글꼴: 한글이 고정폭 대체 글꼴로 떨어져 글자 사이가 벌어지던 문제(Pretendard 로 떨어지게). */
+.eyebrow,.tag,.when{font-family:var(--mono)}
+.eyebrow{letter-spacing:0}
+
+.board{order:2;align-self:center;background:var(--ink-2);border:1px solid var(--ink-line);color:var(--paper)}
+.board-h{display:flex;justify-content:space-between;align-items:center;margin:0;padding:12px 18px;border-bottom:2px solid var(--paper);font:600 12px var(--mono);letter-spacing:.08em;color:var(--paper)}
+.board-no{color:var(--ink-mut)}
+.board ol{margin:0;padding:0;list-style:none}
+.board a{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;gap:10px;align-items:center;min-height:64px;padding:12px 18px;border-bottom:1px solid var(--ink-line);color:inherit;text-decoration:none}
+.board li:last-child a{border-bottom:0}
+.board a:hover{background:#23282e}
+.board a:focus-visible{outline:3px solid var(--run-lamp);outline-offset:-3px}
+.board .no{font:600 12px var(--mono);letter-spacing:.08em;color:var(--ink-mut)}
+.board .nm{display:flex;flex-direction:column;min-width:0}
+.board b{font-size:17px;font-weight:700;letter-spacing:-.01em}
+.board i{font-style:normal;font-size:13.5px;color:var(--ink-mut);margin-top:2px}
+.board .st{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink-mut);white-space:nowrap}
+.board .st::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--standby);box-shadow:inset 0 0 0 2px rgba(0,0,0,.25);flex:none}
+.board .st.on{color:var(--run-lamp)}
+.board .st.on::before{background:var(--run-lamp)}
+@media(min-width:1100px){
+  .board b{font-size:clamp(17px,.5vw + 11px,22px)}
+  .board a{min-height:clamp(64px,4.4vw,92px);padding-inline:clamp(18px,1.4vw,28px)}
+}
+@media(min-width:721px) and (max-width:1099px){.board{max-width:620px}}
+@media(max-width:720px){.board{display:none}}
+
+/* 지픽: 실제 화면 캡처(사진 합성 영상 대신) */
+#own img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:left top;border:8px solid var(--ink-2);background:#fff}
+
+/* 큰 펼침 메뉴: 그림이 맞지 않던 두 칸은 글만 */
+.mi.no-th{align-content:start;padding-top:14px;border-top:2px solid var(--ink)}
+
+@media(max-width:720px){
+  .bar{position:relative}
+  .bar .wrap{height:auto;min-height:56px}
+  .bar nav a{display:inline-flex;align-items:center;min-height:44px;padding:0}
+  .bar .brand{display:inline-flex;align-items:center;min-height:44px}
+  /* 움직임 버튼: 첫 화면 바로 아래(움직이는 것들 앞), 본문을 가리지 않게 제자리 */
+  .motion{position:static;display:flex;align-items:center;margin:-32px 16px 0;padding:0 14px;background:transparent;color:var(--ink-mut);border-color:var(--ink-line)}
+  .film{padding-bottom:28px}
+  .motion[hidden]{display:none}
+}
+.eyebrow .nw{white-space:nowrap}
