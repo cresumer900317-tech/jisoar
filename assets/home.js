@@ -81,10 +81,7 @@
     }));
   }
 
-  // 나머지 구역: 화면에 들어오면 떠오름. 문장 구역은 들어오면 한 줄씩 밝아짐
-  document.querySelectorAll('.h-sec .h2, .h-sec .lead, .h-sec figure, .h-sec .apps article, .h-sec .pledge, .sec-head, .svc li, .close .wrap > div').forEach(el => el.classList.add('rv'));
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
-  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+  // redesign3 (§7): 스크롤 등장(.rv) 제거 — 내용은 항상 보인다.
   const lit = document.querySelector('.lit');
   if (lit) {
     const lio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { lit.classList.add('in'); lio.disconnect(); } }), { threshold: 0.3 });

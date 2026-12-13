@@ -1,13 +1,13 @@
 /* ===== 친구패밀리 · 시그니처 옐로우 테마 ===== */
 :root {
-  --yellow: #f59e0b;
-  --yellow-light: #fbbf24;
-  --yellow-pale: #fef3c7;
-  --yellow-bg: #fffbeb;
-  --yellow-border: #fde68a;
-  --amber: #d97706;
-  --amber-dark: #b45309;
-  --amber-darker: #92400e;
+  --yellow: #0b7a3e;
+  --yellow-light: #3ddc84;
+  --yellow-pale: #e7e6df;
+  --yellow-bg: #f2f1eb;
+  --yellow-border: #d3d3cb;
+  --amber: #08602f;
+  --amber-dark: #0b7a3e;
+  --amber-darker: #50565d;
   --white: #ffffff;
   --bg: #fafaf9;
   --surface: #ffffff;
@@ -67,10 +67,10 @@ main { padding: 0 0 48px; }
 .brand-emoji {
   font-size: 1.1rem; line-height: 1;
   width: 32px; height: 32px;
-  background: linear-gradient(135deg, #f59e0b, #d97706);
+  background: #0b7a3e;
   border-radius: 8px;
   display: inline-flex; align-items: center; justify-content: center;
-  box-shadow: 0 2px 6px rgba(245,158,11,0.2);
+  box-shadow: 0 2px 6px rgba(11,122,62,0.2);
 }
 .brand-title { font-size: 1.1rem; font-weight: 700; color: var(--amber-darker); line-height: 1; }
 .brand-sub { font-size: 0.72rem; color: var(--amber); margin-top: 2px; }
@@ -128,7 +128,7 @@ main { padding: 0 0 48px; }
 
 /* ===== 히어로 섹션 ===== */
 .home-hero {
-  background: linear-gradient(180deg, var(--yellow-bg) 0%, var(--white) 100%);
+  background: var(--yellow-bg);
   border-bottom: 1px solid var(--yellow-border);
   padding: 56px 0 48px;
   margin-bottom: 0;
@@ -202,7 +202,7 @@ main { padding: 0 0 48px; }
 /* ===== 슬림 히어로 (로그인 시) ===== */
 .home-hero-slim {
   padding: 24px 0 20px;
-  background: linear-gradient(180deg, var(--yellow-bg) 0%, var(--white) 100%);
+  background: var(--yellow-bg);
   border-bottom: 1px solid var(--yellow-border);
 }
 .home-hero-slim .hero-inner { padding: 0 16px; }
@@ -278,7 +278,7 @@ main { padding: 0 0 48px; }
 
 /* ===== 배치 현황 섹션 강조 ===== */
 .section-cutline {
-  background: #fffbf0;
+  background: #f2f1eb;
   border-top: 2px solid var(--yellow-border);
 }
 
@@ -384,7 +384,7 @@ main { padding: 0 0 48px; }
   margin-bottom: 2px;
 }
 .guild-board-badge.full { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
-.guild-board-badge.recruit { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+.guild-board-badge.recruit { background: #e7e6df; color: #0b7a3e; border: 1px solid #d3d3cb; }
 .guild-board-more {
   margin-top: 6px;
   font-size: 0.75rem;
@@ -827,7 +827,7 @@ main { padding: 0 0 48px; }
 }
 .rank-chip.medal-gold { background: var(--yellow-pale); color: var(--amber-darker); border: 1px solid var(--yellow-border); }
 .rank-chip.medal-silver { background: #f1f5f9; color: #42566f; border: 1px solid #cad4de; }
-.rank-chip.medal-bronze { background: #ffeedd; color: #7c3810; border: 1px solid #f5c4a0; }
+.rank-chip.medal-bronze { background: #e7e6df; color: #50565d; border: 1px solid #e7e6df; }
 .rank-chip.rank-default { background: var(--bg); color: var(--text-soft); border: 1px solid var(--border); font-size: 1.1rem; font-weight: 700; }
 
 /* ===== 길드 배지 ===== */
@@ -844,7 +844,7 @@ main { padding: 0 0 48px; }
   white-space: nowrap;
 }
 /* 친구들: 주황 (메인 길드 강조) */
-.guild-badge.guild-f1 { background: #fff7ed; border-color: #f97316; color: #c2410c; font-weight: 700; }
+.guild-badge.guild-f1 { background: #f2f1eb; border-color: #0b7a3e; color: #08602f; font-weight: 700; }
 /* 친구둘: 파랑 */
 .guild-badge.guild-f2 { background: #eff6ff; border-color: #3b82f6; color: #1d4ed8; }
 /* 친구삼: 초록 */
@@ -910,9 +910,9 @@ main { padding: 0 0 48px; }
   border-radius: 999px;
   font-size: 0.75rem;
   font-weight: 600;
-  background: #fffbeb;
-  color: #b45309;
-  border: 1px solid #fde68a;
+  background: #f2f1eb;
+  color: #0b7a3e;
+  border: 1px solid #d3d3cb;
 }
 .notice-title { margin: 0 0 6px; font-size: 0.95rem; font-weight: 700; color: var(--text); }
 .notice-content { margin: 0; color: var(--text-soft); font-size: 0.88rem; }
@@ -1343,8 +1343,8 @@ main { padding: 0 0 48px; }
 /* 1등 카드 강조 */
 .monthly-card-first {
   border: 2px solid var(--yellow) !important;
-  background: linear-gradient(135deg, #fffbeb 0%, #fff 60%) !important;
-  box-shadow: 0 4px 20px rgba(245,158,11,0.18) !important;
+  background: #f2f1eb !important;
+  box-shadow: none !important;
 }
 .monthly-first-badge {
   position: absolute;
@@ -1386,7 +1386,7 @@ main { padding: 0 0 48px; }
   font-weight: 700;
   border: 1px solid transparent;
 }
-.monthly-guild-badge.guild-f1 { background:#fff7ed; border-color:#f97316; color:#c2410c; font-weight:700; }
+.monthly-guild-badge.guild-f1 { background:#f2f1eb; border-color:#0b7a3e; color:#08602f; font-weight:700; }
 .monthly-guild-badge.guild-f2 { background:#eff6ff; border-color:#3b82f6; color:#1d4ed8; }
 .monthly-guild-badge.guild-f3 { background:#f0fdf4; border-color:#22c55e; color:#15803d; }
 .monthly-guild-badge.guild-f4 { background:#faf5ff; border-color:#a855f7; color:#7e22ce; }
@@ -1476,12 +1476,12 @@ main { padding: 0 0 48px; }
   background: var(--yellow);
   border-color: var(--amber);
   color: var(--white);
-  box-shadow: 0 3px 10px rgba(245,158,11,0.3);
+  box-shadow: 0 3px 10px rgba(11,122,62,0.3);
 }
 
 /* 인기도 포디움(시상대) */
 .rk-pod-wrap {
-  background: linear-gradient(160deg, #fffbeb 0%, #fef3c7 60%, #fffbeb 100%);
+  background: #f2f1eb;
   border: 1px solid var(--yellow-border);
   border-radius: var(--radius-xl);
   padding: 30px 20px 0;
@@ -1502,7 +1502,7 @@ main { padding: 0 0 48px; }
 .rk-pod-stage {
   height: 28px;
   margin: 14px -20px 0;
-  background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+  background: #0b7a3e;
   border-radius: 0 0 var(--radius-xl) var(--radius-xl);
   opacity: 0.45;
 }
@@ -1514,7 +1514,7 @@ main { padding: 0 0 48px; }
 
 /* TOP3 히어로 영역 */
 .rk-hero-wrap {
-  background: linear-gradient(160deg, #fffbeb 0%, #fef3c7 50%, #fffbeb 100%);
+  background: #f2f1eb;
   border: 1px solid var(--yellow-border);
   border-radius: var(--radius-xl);
   padding: 28px 16px 20px;
@@ -1543,7 +1543,7 @@ main { padding: 0 0 48px; }
   background: var(--white);
   border-color: var(--yellow);
   border-width: 2px;
-  box-shadow: 0 6px 24px rgba(245,158,11,0.2);
+  box-shadow: 0 6px 24px rgba(11,122,62,0.2);
   padding: 20px 12px;
 }
 .rk-hero-medal { font-size: 2rem; line-height: 1; }
@@ -1577,7 +1577,7 @@ main { padding: 0 0 48px; }
 .rk-cutline-line {
   flex: 1;
   height: 2px;
-  background: linear-gradient(90deg, transparent, var(--yellow), transparent);
+  background: var(--yellow);
 }
 .rk-cutline-badge {
   font-size: 0.78rem;
@@ -1633,7 +1633,7 @@ main { padding: 0 0 48px; }
 .rk-cut-card {
   border-color: var(--yellow) !important;
   border-width: 2px !important;
-  box-shadow: 0 2px 12px rgba(245,158,11,0.15);
+  box-shadow: 0 2px 12px rgba(11,122,62,0.15);
 }
 .rk-cut-marker {
   position: absolute;
@@ -1654,8 +1654,8 @@ main { padding: 0 0 48px; }
 
 /* 위험/도전 카드 */
 .rk-danger-card {
-  border-color: #fde68a !important;
-  background: #fffbeb;
+  border-color: #d3d3cb !important;
+  background: #f2f1eb;
 }
 .rk-danger-card .rk-c-power span:first-child { color: var(--amber-dark) !important; font-size: 1.15rem !important; }
 .rk-challenge-card {
@@ -1728,7 +1728,7 @@ main { padding: 0 0 48px; }
   margin-top: 2px;
 }
 .rk-status-safe { color: #059669; background: #ecfdf5; border-color: #a7f3d0; }
-.rk-status-caution { color: #d97706; background: #fffbeb; border-color: #fde68a; }
+.rk-status-caution { color: #08602f; background: #f2f1eb; border-color: #d3d3cb; }
 .rk-status-chase { color: #6366f1; background: #eef2ff; border-color: #c7d2fe; }
 
 /* 인라인 스타일 제거용 클래스 */
@@ -1752,7 +1752,7 @@ main { padding: 0 0 48px; }
   font-weight: 600;
   color: #f472b6;
 }
-.rk-num-pop-top10 { color: #d97706 !important; font-weight: 800 !important; }
+.rk-num-pop-top10 { color: #08602f !important; font-weight: 800 !important; }
 .rk-num-pop-top20 { color: #059669 !important; font-weight: 700 !important; }
 .rk-hero-power-pop { color: #e11d48 !important; }
 .rk-pop-label {
@@ -2105,7 +2105,7 @@ main { padding: 0 0 48px; }
 .mb-guild-active {
   border-color: var(--yellow) !important;
   border-width: 2px !important;
-  box-shadow: 0 2px 12px rgba(245,158,11,0.2) !important;
+  box-shadow: 0 2px 12px rgba(11,122,62,0.2) !important;
   background: var(--yellow-bg) !important;
 }
 .mb-guild-active.mb-guild-full {
@@ -2215,7 +2215,7 @@ main { padding: 0 0 48px; }
 /* 우리 길드 강조 */
 .rv2-result-us {
   border-width: 2.5px !important;
-  box-shadow: 0 0 0 4px rgba(245,158,11,0.15), 0 8px 24px rgba(245,158,11,0.2) !important;
+  box-shadow: 0 0 0 4px rgba(11,122,62,0.15), 0 8px 24px rgba(11,122,62,0.2) !important;
   transform: scale(1.02);
 }
 .rv2-result-us:hover { transform: scale(1.03) translateY(-2px); }
@@ -2369,8 +2369,8 @@ main { padding: 0 0 48px; }
 .cl-row:hover { background: var(--bg); }
 .cl-safe { border-color: var(--border-light); }
 .cl-watch {
-  background: #fffbeb !important;
-  border-color: #fde68a !important;
+  background: #f2f1eb !important;
+  border-color: #d3d3cb !important;
 }
 .cl-neutral {
   background: var(--bg) !important;
@@ -2380,7 +2380,7 @@ main { padding: 0 0 48px; }
   border-width: 2px !important;
   border-color: var(--yellow) !important;
   background: var(--yellow-bg) !important;
-  box-shadow: 0 2px 8px rgba(245,158,11,0.15);
+  box-shadow: 0 2px 8px rgba(11,122,62,0.15);
 }
 /* 기준일 강조 바 */
 .cutline-date-bar {
@@ -2437,9 +2437,9 @@ main { padding: 0 0 48px; }
 .cutline-countdown {
   font-size: 0.95rem;
   font-weight: 800;
-  color: #c2410c;
-  background: #fff7ed;
-  border: 1px solid #fed7aa;
+  color: #08602f;
+  background: #f2f1eb;
+  border: 1px solid #d3d3cb;
   border-radius: var(--radius-md);
   padding: 6px 14px;
   font-variant-numeric: tabular-nums;
@@ -2523,7 +2523,7 @@ main { padding: 0 0 48px; }
   background: var(--yellow-bg);
   border-color: var(--yellow-border);
   border-width: 2px;
-  box-shadow: 0 4px 16px rgba(245,158,11,0.15);
+  box-shadow: 0 4px 16px rgba(11,122,62,0.15);
 }
 .gk-medal { font-size: 1.8rem; margin-bottom: 6px; }
 .gk-name { font-size: 1rem; font-weight: 800; color: var(--text); margin-bottom: 4px; }
@@ -2798,7 +2798,7 @@ main { padding: 0 0 48px; }
   gap: 12px;
 }
 .tips-hot-card {
-  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  background: #f2f1eb;
   border: 1.5px solid var(--yellow-border);
   border-radius: var(--radius-lg);
   padding: 16px;
@@ -2813,12 +2813,12 @@ main { padding: 0 0 48px; }
   position: absolute;
   top: 0; left: 0; right: 0;
   height: 3px;
-  background: linear-gradient(90deg, #f59e0b, #ef4444);
+  background: #0b7a3e;
   border-radius: 4px 4px 0 0;
 }
 .tips-hot-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 24px rgba(245, 158, 11, 0.2);
+  box-shadow: 0 8px 24px rgba(11, 122, 62, 0.2);
   border-color: var(--amber);
 }
 .tips-hot-rank {
@@ -2883,7 +2883,7 @@ main { padding: 0 0 48px; }
 }
 .board-row:hover .board-ttl { color: var(--amber-dark); }
 .board-row-pinned {
-  background: #fffbeb !important;
+  background: #f2f1eb !important;
   border-left: 3px solid var(--yellow) !important;
 }
 .board-row-num {
@@ -2980,7 +2980,7 @@ main { padding: 0 0 48px; }
   border-color: var(--yellow-border);
   color: var(--amber-dark);
   font-weight: 700;
-  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.15);
+  box-shadow: 0 2px 8px rgba(11, 122, 62, 0.15);
 }
 
 /* 게시글 모달 */
@@ -3211,7 +3211,7 @@ main { padding: 0 0 48px; }
 
 /* role 뱃지 */
 .role-badge { font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
-.role-superadmin { background: #fef3c7; color: #92400e; border: 1px solid #fbbf24; }
+.role-superadmin { background: #e7e6df; color: #50565d; border: 1px solid #3ddc84; }
 .role-admin { background: #eff6ff; color: #1d4ed8; border: 1px solid #93c5fd; }
 .role-member { background: var(--bg); color: var(--text-soft); border: 1px solid var(--border); }
 
@@ -3275,9 +3275,9 @@ main { padding: 0 0 48px; }
   font-weight: 700;
   padding: 1px 6px;
   border-radius: 999px;
-  background: #fef3c7;
-  color: #b45309;
-  border: 1px solid #fde68a;
+  background: #e7e6df;
+  color: #0b7a3e;
+  border: 1px solid #d3d3cb;
   margin-left: 4px;
   vertical-align: middle;
 }
@@ -3297,19 +3297,17 @@ main { padding: 0 0 48px; }
 }
 /* 패밀리 순위 구간별 색상 */
 .rank-tier-1st {
-  color: #b45309 !important;
+  color: #0b7a3e !important;
 }
 @supports (-webkit-background-clip: text) or (background-clip: text) {
   .rank-tier-1st {
-    background: linear-gradient(135deg, #d97706, #b45309, #d97706);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: #0b7a3e;
     background-clip: text;
-    filter: drop-shadow(0 1px 2px rgba(180,83,9,0.25));
+    filter: drop-shadow(0 1px 2px rgba(11,122,62,0.25));
   }
 }
 .rank-tier-top10 { color: #dc2626 !important; }
-.rank-tier-top30 { color: #ea580c !important; }
+.rank-tier-top30 { color: #0b7a3e !important; }
 .rank-tier-top50 { color: #2563eb !important; }
 .rank-tier-rest { color: var(--text-soft) !important; }
 
@@ -3389,7 +3387,7 @@ main { padding: 0 0 48px; }
 
 /* ===== 매크로 페이지 ===== */
 .macro-hero {
-  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 60%, #fde68a 100%);
+  background: #f2f1eb;
   padding: 40px 0 32px;
   border-bottom: 1px solid var(--yellow-border);
 }
@@ -3449,7 +3447,7 @@ main { padding: 0 0 48px; }
 }
 .macro-download-card {
   border: 1.5px solid var(--yellow-border);
-  background: linear-gradient(135deg, #fffbeb 0%, #fff 40%);
+  background: #f2f1eb;
 }
 .macro-download-btn {
   display: flex;
@@ -3467,7 +3465,7 @@ main { padding: 0 0 48px; }
 .macro-download-btn:hover {
   background: var(--amber-dark);
   transform: translateY(-1px);
-  box-shadow: 0 4px 16px rgba(217, 119, 6, 0.3);
+  box-shadow: 0 4px 16px rgba(8, 96, 47, 0.3);
 }
 .macro-download-icon {
   font-size: 1.4rem;
@@ -3609,7 +3607,7 @@ main { padding: 0 0 48px; }
   color: var(--text);
 }
 .macro-flow-accent {
-  background: #fef3c7;
+  background: #e7e6df;
   border-color: var(--yellow-border);
   color: var(--amber-dark);
 }
@@ -3713,7 +3711,7 @@ main { padding: 0 0 48px; }
 /* 팁 댓글 확장 스타일 */
 .tip-comment-mine {
   border-color: var(--amber);
-  background: var(--yellow-bg, #fffbeb);
+  background: var(--yellow-bg, #f2f1eb);
 }
 .tip-comment-me-badge {
   display: inline-block;
@@ -3769,7 +3767,7 @@ main { padding: 0 0 48px; }
   background: var(--bg, #fafafa);
 }
 .tip-comment-reply.tip-comment-mine {
-  background: var(--yellow-bg, #fffbeb);
+  background: var(--yellow-bg, #f2f1eb);
 }
 .tip-reply-indicator {
   flex-shrink: 0;
@@ -3800,7 +3798,7 @@ main { padding: 0 0 48px; }
   padding: 12px 14px;
   border: 1px dashed var(--amber);
   border-radius: 10px;
-  background: var(--yellow-bg, #fffbeb);
+  background: var(--yellow-bg, #f2f1eb);
 }
 .tip-reply-input {
   min-height: 50px !important;
