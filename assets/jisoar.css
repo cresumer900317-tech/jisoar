@@ -25,7 +25,7 @@ ol,ul{padding:0;list-style:none}
 .skip:focus{left:16px;top:16px}
 
 /* header */
-.bar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid transparent;transition:border-color .2s}
+.bar{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid transparent;transition:border-color .2s}
 .bar.scrolled{border-bottom-color:var(--line)}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
 .brand{font:600 27px/1 var(--display);letter-spacing:-.03em;text-decoration:none}

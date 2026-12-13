@@ -215,7 +215,7 @@ html:not(.anim) .tsteps button{color:var(--ink);cursor:default}
 }
 
 /* ===== 2026-12-13 디자인 개선: "견적서 같은 장부" =====
-   종이색 바탕 + 잉크 + 신호 주황 한 색. 실제 화면·숫자·가격이 주인공.
+   종이색 바탕 + 잉크 + RUN 초록 한 색. 실제 화면·숫자·가격이 주인공.
    둥근 모서리/그림자/그라데이션 대신 얇은 괘선, 큰 숫자, 비대칭 배치. */
 :root{--signal:#0b7a3e;--run:#0b7a3e;--run-hover:#08602f;--run-lamp:#3ddc84;--fault:#b3261e;--fault-lamp:#e5483a;--standby:#8a9096;--paper:#f2f1eb;--paper2:#e7e6df;--panel:#cbd0cc;--plate:#e3e5e1;--plate-edge:#8e9490;--ink:#121518;--ink-2:#1b1f23;--ink-line:#30363c;--ink-mut:#9aa3ab;--mut:#50565d;--line:#d3d3cb}
 body{background:#f2f1eb}
