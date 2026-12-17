@@ -14,6 +14,8 @@ EXPECTED = {'주요 메뉴': ['/work/', '/services/', '/#software', '/about/'],
                        'https://www.threads.com/@jisoar.studio', '/about/', '/contact/']}
 # 첫 화면(redesign8)은 머리에 '문의 남기기' 링크 하나만 두기로 정해 공통 메뉴 검사에서 뺀다.
 NAV_EXEMPT = {''}
+# 대신 첫 화면에서 빠지면 안 되는 길: 문의, 가격, 사례, 사업자 정보, 작업실.
+HOME_LINKS = ['/contact/', '/services/', '/work/', '/about/', 'https://studio.jisoar.com']
 
 
 class Page(HTMLParser):
@@ -72,7 +74,10 @@ def audit(root=ROOT):
             if expected not in page.links: errors.append(f'{route}: missing redirect fallback link')
         else:
             for label in ('주요 메뉴', '하단 메뉴'):
-                if route in NAV_EXEMPT: break
+                if route in NAV_EXEMPT:
+                    for url in HOME_LINKS:
+                        if url not in page.links: errors.append(f'{route}: home missing link {url}')
+                    break
                 if page.navs.get(label) != EXPECTED[label]: errors.append(f'{route}: inconsistent {label}')
             if page.h1 != 1: errors.append(f'{route}: expected one H1')
         if len(page.ids) != len(set(page.ids)): errors.append(f'{route}: duplicate IDs')
