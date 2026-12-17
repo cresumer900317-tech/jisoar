@@ -12,6 +12,8 @@ JIPICK = 'https://jipick.com/'
 EXPECTED = {'주요 메뉴': ['/work/', '/services/', '/#software', '/about/'],
             '하단 메뉴': ['/work/', '/services/', '/factory/', JIPICK, 'https://studio.jisoar.com/',
                        'https://www.threads.com/@jisoar.studio', '/about/', '/contact/']}
+# 첫 화면(redesign8)은 머리에 '문의 남기기' 링크 하나만 두기로 정해 공통 메뉴 검사에서 뺀다.
+NAV_EXEMPT = {''}
 
 
 class Page(HTMLParser):
@@ -70,6 +72,7 @@ def audit(root=ROOT):
             if expected not in page.links: errors.append(f'{route}: missing redirect fallback link')
         else:
             for label in ('주요 메뉴', '하단 메뉴'):
+                if route in NAV_EXEMPT: break
                 if page.navs.get(label) != EXPECTED[label]: errors.append(f'{route}: inconsistent {label}')
             if page.h1 != 1: errors.append(f'{route}: expected one H1')
         if len(page.ids) != len(set(page.ids)): errors.append(f'{route}: duplicate IDs')

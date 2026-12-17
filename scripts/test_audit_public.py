@@ -49,6 +49,14 @@ class PublicAuditTests(unittest.TestCase):
     def test_valid_fixture(self):
         self.assertEqual(audit(self.root), [])
 
+    def test_home_without_shared_menu(self):
+        (self.root / 'index.html').write_text('<h1 id="target">Home</h1><div id="software"></div>', encoding='utf-8')
+        self.assertEqual(audit(self.root), [])
+
+    def test_subpage_menu_still_checked(self):
+        (self.root / 'about' / 'index.html').write_text('<h1>About</h1>', encoding='utf-8')
+        self.assert_error('about: inconsistent 주요 메뉴')
+
     def test_broken_link(self):
         self.append('<a href="/missing/">Broken</a>')
         self.assert_error('missing /missing/')
@@ -93,8 +101,8 @@ class PublicAuditTests(unittest.TestCase):
         self.assert_error('missing /assets/missing.jpg')
 
     def test_broken_navigation(self):
-        self.append('<nav aria-label="주요 메뉴"></nav>')
-        self.assert_error('inconsistent 주요 메뉴')
+        self.append('<nav aria-label="주요 메뉴"></nav>', 'about')
+        self.assert_error('about: inconsistent 주요 메뉴')
 
     def test_duplicate_id(self):
         self.append('<div id="target"></div>')
