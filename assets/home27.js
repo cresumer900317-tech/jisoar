@@ -146,8 +146,8 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
   (function f(t){const p=Math.max(0,Math.min(1,(t-t0)/1400)),v=1-Math.pow(1-p,4);e.target.textContent=Math.round(n*v);if(p<1)requestAnimationFrame(f)})(t0)}),{threshold:.3});
 document.querySelectorAll('[data-count]').forEach(el=>{if(!still)io.observe(el)});
 const peek=document.querySelector('.peek'),pi=peek.querySelector('img');
-if(matchMedia('(hover:hover)').matches)document.querySelectorAll('.row[data-img]').forEach(r=>{r.addEventListener('mouseenter',()=>{pi.src=r.dataset.img;peek.classList.add('on')});
+if(matchMedia('(hover:hover)').matches)document.querySelectorAll('.row[data-img]').forEach(r=>{r.addEventListener('mouseenter',()=>{pi.src=r.dataset.img;pi.style.objectPosition=r.dataset.pos||'top left';peek.classList.add('on')});
   r.addEventListener('mouseleave',()=>peek.classList.remove('on'));
-  r.addEventListener('mousemove',e=>{peek.style.left=Math.max(8,Math.min(innerWidth-450,e.clientX+28))+'px';peek.style.top=Math.max(8,e.clientY-130)+'px'})});
+  r.addEventListener('mousemove',e=>{const w=peek.offsetWidth,h=peek.offsetHeight,b=r.getBoundingClientRect();peek.style.left=Math.max(8,Math.min(innerWidth-w-16,b.right-w-Math.max(150,b.width*.17)))+'px';peek.style.top=(b.top-h-10>76?b.top-h-10:b.bottom+10)+'px'})});
 const dk=document.querySelector('.desk');new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){dk.classList.add('in');o.disconnect()}}),{threshold:.25}).observe(dk);
 })();
