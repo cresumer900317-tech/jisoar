@@ -13,7 +13,7 @@
   const goal = form.elements.namedItem('goal');
   const goalMessage = '해결하고 싶은 문제를 입력해 주세요.';
   // 빈 칸 안내가 브라우저 언어(영어 등)로 나오지 않게 한국어로 고정한다.
-  goal.addEventListener('invalid', () => goal.setCustomValidity(goalMessage));
+  goal.addEventListener('invalid', () => { if (goal.validity.valueMissing) goal.setCustomValidity(goalMessage); });
   form.addEventListener('submit', event => {
     event.preventDefault();
     if (!goal.value.trim()) { goal.setCustomValidity(goalMessage); goal.reportValidity(); return; }
