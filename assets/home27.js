@@ -1,7 +1,9 @@
 'use strict';
 (()=>{
 const board=document.querySelector('.board'),layer=board.querySelector('.layer');
-const $=id=>document.getElementById(id),wait=ms=>new Promise(r=>setTimeout(r,ms)),rnd=(a,b)=>a+Math.random()*(b-a);
+const $=id=>document.getElementById(id),sleep=ms=>new Promise(r=>setTimeout(r,ms)),wait=async ms=>{await sleep(ms);while(hold())await sleep(300)},rnd=(a,b)=>a+Math.random()*(b-a);
+let seen=true;const hold=()=>document.hidden||!seen||document.body.classList.contains('still');
+new IntersectionObserver(es=>{seen=es[0].isIntersecting}).observe(board);
 const TXT={logo:'MOA',navl:'가구 조명 도자기 이야기',h:'매일 쓰는 것을,\n오래 쓰게.',s:'손으로 만든 가구와 그릇을 한곳에 모았습니다.',bl:'새로 들어온 것 보기',t:'이번 주에 들어온 것',
   n1:'돔 테이블 램프',n2:'코발트 화병',n3:'오크 스툴',pt:'주문 내역',r1t:'코발트 화병',r2t:'돔 테이블 램프',r3t:'오크 스툴',pbl:'다시 주문하기',dl:'오늘 주문'};
 // [누가, 동작, 대상, 단계]  d=디자인 v=개발
@@ -25,7 +27,7 @@ const curs=[...DES.map(n=>['d',n]),...DEV.map(n=>['v',n])].map(([k,n])=>{
 const R=el=>{const a=board.getBoundingClientRect(),b=el.getBoundingClientRect();return{x:b.left-a.left,y:b.top-a.top,w:b.width,h:b.height}};
 function mv(c,x,y,ms,ease){c.x=x;c.y=y;c.el.style.transition=`transform ${ms}ms ${ease||'cubic-bezier(.45,0,.25,1)'},opacity .5s`;c.el.style.transform=`translate(${x}px,${y}px)`;return wait(ms)}
 function hit(c){c.el.classList.remove('hit');void c.el.offsetWidth;c.el.classList.add('hit')}
-const px=n=>Math.round(n*1440/board.clientWidth);
+const px=n=>Math.round(n*1440/(board.clientWidth||1440));
 
 const ACT={
  // 끌어서 틀을 그린다
@@ -67,13 +69,13 @@ const ACT={
  // 숫자가 올라간다
  async count(c,el){const r=R(el.parentNode);await mv(c,r.x+r.w*.2,r.y+r.h*.7,rnd(450,800));hit(c);el.classList.add('on');
    const n=el.querySelector('[data-n]'),N=+n.dataset.n,t0=performance.now();
-   await new Promise(res=>(function f(t){const p=Math.min(1,(t-t0)/1400);n.textContent=Math.round(N*(1-Math.pow(1-p,3)));p<1?requestAnimationFrame(f):res()})(t0))},
+   await new Promise(res=>(function f(t){const p=Math.max(0,Math.min(1,(t-t0)/1400));n.textContent=Math.round(N*(1-Math.pow(1-p,3)));p<1?requestAnimationFrame(f):res()})(t0))},
  // 그래프 선을 따라 그린다
  async trace(c,path){const svg=path.ownerSVGElement,L=path.getTotalLength(),T=2000;
-   const at=d=>{const p=path.getPointAtLength(d),m=svg.getScreenCTM(),a=board.getBoundingClientRect();return[p.x*m.a+m.e-a.left,p.y*m.d+m.f-a.top]};
+   const at=d=>{const p=path.getPointAtLength(d),s=svg.getBoundingClientRect(),a=board.getBoundingClientRect();return[s.left+p.x/230*s.width-a.left,s.top+p.y/80*s.height-a.top]};
    let[x,y]=at(0);await mv(c,x,y,rnd(450,800));hit(c);c.el.style.transition='opacity .5s';
    const t0=performance.now();
-   await new Promise(res=>(function f(t){const p=Math.min(1,(t-t0)/T),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+   await new Promise(res=>(function f(t){const p=Math.max(0,Math.min(1,(t-t0)/T)),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
      path.style.strokeDashoffset=1-e;[x,y]=at(L*e);c.x=x;c.y=y;c.el.style.transform=`translate(${x}px,${y}px)`;p<1?requestAnimationFrame(f):res()})(t0));
    $('dash').classList.add('go2')},
  // 할 일이 없을 때: 만든 것을 집어 크기를 재 본다
@@ -118,11 +120,15 @@ async function run(){
       if(!c.here){c.here=1;await enter(c)}while(Date.now()-t0<7000){await ACT[c.name==='테스트'?'test':'inspect'](c);await wait(rnd(300,700))}}));
     curs.forEach(c=>{c.el.style.opacity=0;c.sel.style.opacity=0});layer.classList.add('out');await wait(750);
   }}
-if(matchMedia('(prefers-reduced-motion:reduce)').matches){
-  layer.querySelectorAll('.p').forEach(e=>e.classList.add('on'));layer.querySelectorAll('.img').forEach(e=>e.classList.add('full'));
+function finish(){curs.forEach(c=>{c.el.style.opacity=0;c.sel.style.opacity=0});layer.classList.remove('out');layer.querySelectorAll('.p').forEach(e=>e.classList.add('on'));layer.querySelectorAll('.img').forEach(e=>e.classList.add('full'));
   Object.keys(TXT).forEach(id=>$(id).innerHTML=TXT[id].replace(/\n/g,'<br>'));layer.querySelectorAll('.ln span').forEach(e=>e.style.clipPath='inset(0)');
   $('line').style.strokeDashoffset=0;$('dash').classList.add('go2');layer.querySelector('[data-n]').textContent='128'}
-else setTimeout(run,1400);
+const video=document.querySelector('.film video');
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){finish();video.removeAttribute('autoplay');video.pause()}
+else setTimeout(()=>run().catch(finish),1400);
+// 움직임 멈추기 버튼
+const mb=document.getElementById('motion');mb.addEventListener('click',()=>{const on=document.body.classList.toggle('still');mb.setAttribute('aria-pressed',on);mb.textContent=on?'움직임 다시 재생':'움직임 멈추기';on?video.pause():video.play().catch(()=>{})});
+
 })();
 
 // 아래 구역
@@ -131,12 +137,12 @@ const hdr=document.getElementById('bar');
 const solid=()=>hdr.classList.toggle('solid',scrollY>40);solid();addEventListener('scroll',solid,{passive:true});
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
-  const n=+e.target.dataset.count,t0=performance.now();
-  (function f(t){const p=Math.min(1,(t-t0)/1400),v=1-Math.pow(1-p,4);e.target.textContent=Math.round(n*v);if(p<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});
-document.querySelectorAll('[data-count]').forEach(el=>{if(!still){el.textContent='0';io.observe(el)}});
+  const n=+e.target.dataset.count,t0=performance.now();e.target.textContent='0';
+  (function f(t){const p=Math.max(0,Math.min(1,(t-t0)/1400)),v=1-Math.pow(1-p,4);e.target.textContent=Math.round(n*v);if(p<1)requestAnimationFrame(f)})(t0)}),{threshold:.3});
+document.querySelectorAll('[data-count]').forEach(el=>{if(!still)io.observe(el)});
 const peek=document.querySelector('.peek'),pi=peek.querySelector('img');
-document.querySelectorAll('.row').forEach(r=>{r.addEventListener('mouseenter',()=>{pi.src=r.dataset.img;peek.classList.add('on')});
+if(matchMedia('(hover:hover)').matches)document.querySelectorAll('.row[data-img]').forEach(r=>{r.addEventListener('mouseenter',()=>{pi.src=r.dataset.img;peek.classList.add('on')});
   r.addEventListener('mouseleave',()=>peek.classList.remove('on'));
-  r.addEventListener('mousemove',e=>{peek.style.left=Math.min(innerWidth-450,e.clientX+28)+'px';peek.style.top=(e.clientY-130)+'px'})});
+  r.addEventListener('mousemove',e=>{peek.style.left=Math.max(8,Math.min(innerWidth-450,e.clientX+28))+'px';peek.style.top=Math.max(8,e.clientY-130)+'px'})});
 const dk=document.querySelector('.desk');new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){dk.classList.add('in');o.disconnect()}}),{threshold:.25}).observe(dk);
 })();

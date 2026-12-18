@@ -175,7 +175,7 @@ img,video{display:block;max-width:100%}
 .sel i{position:absolute;width:7px;height:7px;background:#fff;border:1.5px solid currentColor;margin:-4px}
 .sel.d{color:var(--ink)}.sel.v{color:var(--blue)}
 .sel i:nth-child(1){left:0;top:0}.sel i:nth-child(2){right:0;top:0;margin-right:-4px}.sel i:nth-child(3){left:0;bottom:0}.sel i:nth-child(4){right:0;bottom:0}
-.sel em{position:absolute;left:50%;bottom:-1.9em;transform:translateX(-50%);font-style:normal;font-size:max(9px,.72cqw);font-weight:700;color:#fff;background:currentColor;padding:.1em .55em;border-radius:.4em;white-space:nowrap}
+.sel em{position:absolute;left:50%;bottom:-1.9em;transform:translateX(-50%);font-style:normal;font-size:max(9px,.72cqw);font-weight:700;color:#fff;background:var(--blue);padding:.1em .55em;border-radius:.4em;white-space:nowrap}
 .sel em b{color:#fff;font-weight:700}
 @media (max-width:980px){.hero{padding:76px 10px 10px}.film{height:auto;border-radius:22px;padding:56px 0 64px}.hero .wrap{grid-template-columns:1fr;width:calc(100% - 36px)}}
 
@@ -204,3 +204,15 @@ img,video{display:block;max-width:100%}
 @keyframes names{to{transform:translateX(-50%)}}
 @media (max-width:860px){.names .wrap{grid-template-columns:1fr;gap:18px}.names+.duo{padding-top:80px}}
 @media (prefers-reduced-motion:reduce){.names-track{animation:none;width:auto}.names ul{flex-wrap:wrap;row-gap:20px}.names ul[aria-hidden]{display:none}.names-run{-webkit-mask-image:none;mask-image:none}}
+
+.sel.d em{background:var(--ink)}
+.vat{margin-top:18px;color:var(--sub);font-size:15px}
+/* 움직임 멈추기 */
+.motion{position:absolute;z-index:3;left:18px;bottom:16px;font:600 13px/1 inherit;font-family:inherit;color:#fff;background:rgba(10,20,44,.45);border:1px solid rgba(255,255,255,.5);border-radius:8px;padding:8px 12px;cursor:pointer}
+.motion:hover{background:rgba(10,20,44,.7)}
+body.still .track,body.still .names-track{animation-play-state:paused}
+/* 키보드로 이름 띠에 들어오면 멈춘 목록으로 */
+.names-run:has(:focus-visible){-webkit-mask-image:none;mask-image:none}
+.names-run:has(:focus-visible) .names-track{animation:none;width:auto}
+.names-run:has(:focus-visible) ul{flex-wrap:wrap;row-gap:20px}
+.names-run:has(:focus-visible) ul[aria-hidden]{display:none}
