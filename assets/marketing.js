@@ -18,7 +18,7 @@
     const body = ['[JISOAR 프로젝트 문의]', '', '제작 분야: ' + data.get('service'), '해결하고 싶은 문제: ' + data.get('goal'), '희망 일정: ' + (data.get('schedule') || '상담 후 결정'), '예산 범위: ' + (data.get('budget') || '상담 후 결정'), '참고 링크: ' + (data.get('reference') || '없음')].join('\n');
     text.value = body;
     const email = document.getElementById('brief-email');
-    const subject = 'mailto:hello@jisoar.com?subject=' + encodeURIComponent('[JISOAR] ' + data.get('service') + ' 문의');
+    const subject = 'mailto:contact@jisoar.com?subject=' + encodeURIComponent('[JISOAR] ' + data.get('service') + ' 문의');
     const mailto = subject + '&body=' + encodeURIComponent(body);
     const longMessage = mailto.length > 1800;
     email.href = longMessage ? subject : mailto;
