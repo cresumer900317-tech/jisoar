@@ -34,7 +34,7 @@
 
     const costs = '월 유지보수 선택: 월 15만원 (부가세 별도).' + (from ? ' 자동 수집 운영: 수집처 1곳당 월 30만원 추가 (부가세 별도).' : '') + '\n외부 비용은 실비 별도. 납품 후 3개월 무상 하자보수는 유지보수 가입과 별개. 착수 50%, 납품 후 50%.';
     const body = `[가격 계산기 구성]\n${items.join('\n')}\n합계 ${won(total)}만원${from ? '부터' : ''} (부가세 별도)\n\n[운영 비용 안내]\n${costs}\n\n만들고 싶은 것:\n`;
-    $('c-mail').href = 'mailto:contact@jisoar.com?subject=' + encodeURIComponent('[jisoar] 업무 시스템 문의') +
+    $('c-mail').href = 'mailto:hello@jisoar.com?subject=' + encodeURIComponent('[jisoar] 업무 시스템 문의') +
       '&body=' + encodeURIComponent(body);
   }
 

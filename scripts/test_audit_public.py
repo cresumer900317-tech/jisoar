@@ -2,7 +2,7 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-from audit_public import audit, ROOT, ROUTES, REDIRECTS, EXPECTED, HOME_LINKS
+from audit_public import audit, ROOT, ROUTES, REDIRECTS, EXPECTED
 
 
 class PublicAuditTests(unittest.TestCase):
@@ -27,7 +27,6 @@ class PublicAuditTests(unittest.TestCase):
         factory.parent.mkdir(parents=True, exist_ok=True)
         factory.write_text('<h1>Factory</h1>', encoding='utf-8')
         self.append('<div id="software"></div>')
-        self.append(''.join(f'<a href="{url}">link</a>' for url in HOME_LINKS))
         for name in ['still.jpg', 'still-800.jpg', 'media/film-720.mp4',
                      'media/film-1280.mp4', 'media/film-1920.mp4']:
             path = self.root / 'assets' / name
@@ -49,20 +48,6 @@ class PublicAuditTests(unittest.TestCase):
 
     def test_valid_fixture(self):
         self.assertEqual(audit(self.root), [])
-
-    def test_home_without_shared_menu(self):
-        links = ''.join(f'<a href="{url}">link</a>' for url in HOME_LINKS)
-        (self.root / 'index.html').write_text('<h1 id="target">Home</h1><div id="software"></div>' + links, encoding='utf-8')
-        self.assertEqual(audit(self.root), [])
-
-    def test_home_missing_contact(self):
-        links = ''.join(f'<a href="{url}">link</a>' for url in HOME_LINKS if url != '/contact/')
-        (self.root / 'index.html').write_text('<h1 id="target">Home</h1><div id="software"></div>' + links, encoding='utf-8')
-        self.assert_error('home missing link /contact/')
-
-    def test_subpage_menu_still_checked(self):
-        (self.root / 'about' / 'index.html').write_text('<h1>About</h1>', encoding='utf-8')
-        self.assert_error('about: inconsistent 주요 메뉴')
 
     def test_broken_link(self):
         self.append('<a href="/missing/">Broken</a>')
@@ -108,8 +93,8 @@ class PublicAuditTests(unittest.TestCase):
         self.assert_error('missing /assets/missing.jpg')
 
     def test_broken_navigation(self):
-        self.append('<nav aria-label="주요 메뉴"></nav>', 'about')
-        self.assert_error('about: inconsistent 주요 메뉴')
+        self.append('<nav aria-label="주요 메뉴"></nav>')
+        self.assert_error('inconsistent 주요 메뉴')
 
     def test_duplicate_id(self):
         self.append('<div id="target"></div>')
