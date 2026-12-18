@@ -51,7 +51,7 @@ img,video{display:block;max-width:100%}
 .way-grid p{color:var(--sub);font-size:clamp(16px,1.15vw,20px);margin-top:14px}
 
 /* 만드는 것 */
-.make{padding:0 0 160px;position:relative}
+.make{padding:0 0 160px;position:relative;overflow-x:clip}
 .make h2{margin-bottom:56px}
 .rows{border-top:1.5px solid var(--ink)}
 .row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) auto;gap:32px;align-items:center;padding:clamp(28px,2.4vw,44px) 8px;border-bottom:1px solid var(--line);position:relative;transition:padding .35s,background .35s}
@@ -60,9 +60,17 @@ img,video{display:block;max-width:100%}
 .row i{font-style:normal;font-weight:700;font-size:clamp(16px,1.2vw,21px);white-space:nowrap}
 .row:hover{padding-left:28px;background:var(--sky)}
 .row:hover b{color:var(--blue)}
-.peek{position:fixed;z-index:40;width:clamp(240px,15vw,340px);aspect-ratio:16/10;border-radius:12px;overflow:hidden;pointer-events:none;opacity:0;transform:scale(.92) rotate(-2deg);transition:opacity .25s,transform .35s;box-shadow:0 30px 60px -20px rgba(15,26,51,.35);background:#fff}
-.peek.on{opacity:1;transform:scale(1) rotate(-2deg)}
-.peek img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.stage{position:absolute;right:0;left:46%;z-index:5;pointer-events:none;opacity:0;transform:translateX(8%);transition:opacity .55s,transform .9s cubic-bezier(.2,.8,.2,1);background:#eef2f8;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%);mask-image:linear-gradient(90deg,transparent,#000 24%);box-sizing:border-box;display:flex;flex-direction:column;padding:clamp(20px,1.8vw,36px) clamp(28px,4vw,96px) clamp(18px,1.4vw,28px) clamp(90px,11vw,280px)}
+.stage.on{opacity:1;transform:none}
+.sshot{flex:1;min-height:0;display:flex;gap:clamp(16px,1.6vw,32px);align-items:center;justify-content:center}
+.sshot>*{display:block;flex:none;max-width:100%;max-height:var(--mh,100%);width:auto;height:auto;object-fit:contain;border-radius:12px;background:#fff;box-shadow:0 0 0 1px var(--line),0 34px 60px -34px rgba(15,26,51,.45);animation:sshotin .7s cubic-bezier(.2,.8,.2,1) both}
+.sshot.tall>*{max-width:46%}
+@keyframes sshotin{from{opacity:0;transform:translateX(28px)}}
+.scap{flex:none;margin:clamp(12px,1vw,20px) 0 0;display:flex;align-items:baseline;justify-content:space-between;gap:24px;font-size:clamp(15px,1.05vw,19px);color:var(--sub)}
+.scap b{color:var(--ink);white-space:nowrap}
+.row p,.row i{transition:opacity .35s}
+@media (min-width:861px){.rows.show .row p,.rows.show .row i{opacity:0}.rows.show .row:not(:hover):not(:focus-visible) b{color:#8590a5}}
+.row:focus-visible{padding-left:28px;background:var(--sky)}.row:focus-visible b{color:var(--blue)}
 
 /* 작업 화면 띠 */
 .reel{padding:0 0 170px;overflow:hidden}
@@ -86,10 +94,10 @@ img,video{display:block;max-width:100%}
 @media (max-width:860px){
  .top a.cta{margin-left:auto}
  .duo{padding:100px 0 90px}.duo-grid{grid-template-columns:1fr}.who.dev{padding-left:0;border-left:0}.desk{border-radius:20px;margin-top:44px}.desk .tag{top:12px;padding:6px 10px}.desk .tag.l{left:12px}.desk .tag.r{right:12px}.way-grid{grid-template-columns:1fr}.way-grid div:nth-child(even){padding-left:0;border-left:0}.way{padding-bottom:100px}
- .row{grid-template-columns:1fr;gap:8px;padding:26px 4px}.peek{display:none}
+ .row{grid-template-columns:1fr;gap:8px;padding:26px 4px}.stage{display:none}
  .shot{width:78vw}.end{padding:100px 0}.end .btn{margin:5px}.end .btn.line{margin:5px}
 }
-@media (prefers-reduced-motion:reduce){.track{animation:none}*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.track,.sshot>*{animation:none}*{transition:none!important}}
 
 /* 첫 화면 */
 .hero{padding:80px 20px 20px}
