@@ -135,6 +135,11 @@ const mb=document.getElementById('motion');mb.addEventListener('click',()=>{cons
 (()=>{
 const hdr=document.getElementById('bar');
 const solid=()=>hdr.classList.toggle('solid',scrollY>40);solid();addEventListener('scroll',solid,{passive:true});
+const mbtn=document.getElementById('menu-btn'),shut=()=>{hdr.classList.remove('open');mbtn.setAttribute('aria-expanded','false');mbtn.setAttribute('aria-label','메뉴 열기')};
+mbtn.addEventListener('click',()=>{const on=hdr.classList.toggle('open');mbtn.setAttribute('aria-expanded',on);mbtn.setAttribute('aria-label',on?'메뉴 닫기':'메뉴 열기')});
+document.getElementById('menu').addEventListener('click',e=>{if(e.target.closest('a'))shut()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&hdr.classList.contains('open')){shut();mbtn.focus()}});
+document.addEventListener('click',e=>{if(!hdr.contains(e.target))shut()});
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
   const n=+e.target.dataset.count,t0=performance.now();e.target.textContent='0';

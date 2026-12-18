@@ -84,7 +84,7 @@ img,video{display:block;max-width:100%}
 .foot{padding:34px 0;font-size:15px;color:var(--sub)}.foot .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot a{margin-left:22px;font-weight:600;color:var(--ink)}
 
 @media (max-width:860px){
- .top nav{display:none}.top a.cta{margin-left:auto}
+ .top a.cta{margin-left:auto}
  .duo{padding:100px 0 90px}.duo-grid{grid-template-columns:1fr}.who.dev{padding-left:0;border-left:0}.desk{border-radius:20px;margin-top:44px}.desk .tag{top:12px;padding:6px 10px}.desk .tag.l{left:12px}.desk .tag.r{right:12px}.way-grid{grid-template-columns:1fr}.way-grid div:nth-child(even){padding-left:0;border-left:0}.way{padding-bottom:100px}
  .row{grid-template-columns:1fr;gap:8px;padding:26px 4px}.peek{display:none}
  .shot{width:78vw}.end{padding:100px 0}.end .btn{margin:5px}.end .btn.line{margin:5px}
@@ -216,3 +216,18 @@ body.still .track,body.still .names-track{animation-play-state:paused}
 .names-run:has(:focus-visible) .names-track{animation:none;width:auto}
 .names-run:has(:focus-visible) ul{flex-wrap:wrap;row-gap:20px}
 .names-run:has(:focus-visible) ul[aria-hidden]{display:none}
+
+/* 폰 메뉴 */
+.menu-btn{display:none}
+@media (max-width:860px){
+ .top .wrap{gap:10px}
+ .menu-btn{display:grid;place-content:center;gap:6px;width:42px;height:42px;border:0;border-radius:10px;background:transparent;cursor:pointer;padding:0}
+ .menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:var(--ink);transition:transform .25s}
+ .top.open .menu-btn span:first-child{transform:translateY(4px) rotate(45deg)}
+ .top.open .menu-btn span:last-child{transform:translateY(-4px) rotate(-45deg)}
+ .top.open{background:#fff;box-shadow:0 1px 0 var(--line)}
+ .top nav{display:none;position:absolute;left:0;right:0;top:68px;margin:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:6px 24px 18px;box-shadow:0 24px 40px -24px rgba(15,26,51,.35);font-size:19px}
+ .top.open nav{display:flex}
+ .top nav a{padding:16px 0;border-bottom:1px solid var(--line)}
+ .top nav a:last-child{border-bottom:0}
+}
